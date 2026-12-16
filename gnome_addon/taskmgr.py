@@ -34,6 +34,7 @@ def _is_flatpak_installed(app_id: str) -> bool:
 
 def _terminal_prefix() -> str:
     for term, flag in (
+        ("ptyxis", "--"),
         ("gnome-terminal", "--"),
         ("kgx", "--"),
         ("x-terminal-emulator", "-e"),
@@ -41,7 +42,7 @@ def _terminal_prefix() -> str:
     ):
         if shutil.which(term):
             return f"{term} {flag}"
-    return "gnome-terminal --"
+    return "ptyxis --"
 
 
 def target_command_for(target_key: str) -> str:

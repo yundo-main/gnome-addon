@@ -80,14 +80,15 @@ Section: utils
 Priority: optional
 Architecture: ${ARCH}
 Installed-Size: ${INSTALLED_SIZE_KB}
-Depends: python3 (>= 3.10), python3-gi, gir1.2-gtk-3.0, python3-cairo, pkexec | policykit-1, curl
+Depends: python3 (>= 3.10), python3-gi, gir1.2-gtk-3.0, python3-cairo, pkexec | polkitd, curl
 Recommends: rclone, fuse3, flatpak, gnome-remote-desktop, upower
 Maintainer: yundo-main <yundo-main@users.noreply.github.com>
-Description: Ubuntu GNOME Utility Suite (Standalone GTK3 App)
- A unified standalone GTK3 utility suite for Ubuntu GNOME (Wayland & X11)
- providing 12 tools: Hangul input & key repeat optimization, Windows-style
- GNOME shortcuts, Chrome/Whale installer, Antigravity IDE local installer,
- Google Drive rclone mount, GNOME RDP & GDM3 auto-login/lock, task manager,
+Description: Ubuntu 26.04 GNOME Utility Suite (Standalone GTK3 App)
+ A unified standalone GTK3 utility suite targeting Ubuntu 26.04 LTS GNOME
+ (Wayland, backward-compatible with 24.04) providing 12 tools: Hangul input
+ & key repeat optimization, Windows-style GNOME shortcuts, Chrome/Whale
+ installer, Antigravity IDE local installer, Google Drive rclone mount,
+ GNOME RDP & Chrome Remote Desktop + GDM3 auto-login/lock, task manager,
  memory optimizer & ZRAM, CPU/RAM/Battery monitor widget, Korean/dev font
  manager, desktop icon creator, and safe APT/Snap/Flatpak uninstaller.
 EOF

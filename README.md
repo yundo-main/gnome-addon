@@ -5,12 +5,12 @@
 <h1 align="center">우분투 그놈 애드온 (<code>gnome-addon</code>)</h1>
 
 <p align="center">
-  Ubuntu 24.04+ / GNOME (Wayland &amp; X11)용 독립 실행 GTK3 유틸리티 앱 (<code>v0.1.1</code>)
+  Ubuntu 26.04 LTS / GNOME (Wayland 네이티브, 24.04 호환)용 독립 실행 GTK3 유틸리티 앱 (<code>v0.1.2</code>)
 </p>
 
 ---
 
-Linux Mint용 [시나몬 애드온(`cinammon-addon`)](https://github.com/yundo-main/cinammon-addon)과 분리하여 **Ubuntu GNOME(Wayland 기본)** 환경에 네이티브하게 설계된 독립 프로젝트입니다.  
+Linux Mint용 [시나몬 애드온(`cinammon-addon`)](https://github.com/yundo-main/cinammon-addon)과 분리하여 **Ubuntu 26.04 LTS (GNOME · Wayland 전용)** 환경에 네이티브하게 설계된 독립 프로젝트입니다 (`ptyxis` 터미널, `pkexec | polkitd`, `libxtst6` 자동 분기, Xorg 세션 존재 여부 안전 가드 지원).  
 `cinnamon`/`xapp` 의존성이 전혀 없는 순수 **Python 3 + GTK 3** 앱으로, 12가지 핵심 유틸리티를 한 창에서 관리합니다.
 
 ## 주요 기능 (12개 메뉴)
@@ -22,7 +22,7 @@ Linux Mint용 [시나몬 애드온(`cinammon-addon`)](https://github.com/yundo-m
 | 3 | **브라우저** | **Google Chrome** · **Naver Whale** 설치·업데이트·제거 및 APT 후보 버전 조회 |
 | 4 | **Antigravity IDE** | 로컬 `.deb` · `.tar.*` · `.zip` · `.AppImage` · 폴더 설치 및 앱 메뉴 바로가기 등록 |
 | 5 | **Google Drive** | `rclone` + `systemd --user` 기반 `~/GoogleDrive` 자동 마운트 및 **Nautilus(파일 탐색기)** 사이드바 북마크 연동 |
-| 6 | **원격 데스크톱** | **Chrome Remote Desktop** (Ubuntu 24.04 호환 설치 · **방식 1: 가상 세션 `:20` Wayland 유지** / **방식 2: 현재 화면 `:0` Xorg 실시간 공유 + GDM3 Xorg 전환** 선택 가능) + **GNOME 내장 RDP(3389)** + **GDM3 부팅 자동 로그인/자동 잠금** |
+| 6 | **원격 데스크톱** | **GNOME 내장 RDP(3389 · Ubuntu 26.04 Wayland 실시간 공유 추천)** + **Chrome Remote Desktop** (26.04 공식 `.deb` 직접 설치 · 24.04 자동 호환 리패키징 · 방식 1 가상 세션 `:20` / 방식 2 `:0` Xorg 실시간 공유 자동 분기) + **GDM3 부팅 자동 로그인/자동 잠금** |
 | 7 | **작업관리자** | `Ctrl+Shift+Esc` GNOME 단축키 연동 및 대상 선택(`시스템 감시`, `Mission Center`, `btop`, `htop`) |
 | 8 | **메모리 최적화** | RAM·캐시·스왑·ZRAM 현황 및 TOP 8 프로세스, 원클릭 캐시 정리(`drop_caches`), 안전 스왑 회수, `sysctl` 영구 튜닝, ZRAM(`zstd`) 활성화 |
 | 9 | **시스템 모니터** | 반투명 GTK3+Cairo 위젯으로 CPU·메모리 미니 그래프·온도·디스크(`/`)·**배터리 잔량 및 남은 시간(`upower` 폴백 포함)** 실시간 표시 (Wayland/X11 드래그 이동 지원) |
@@ -38,7 +38,7 @@ Linux Mint용 [시나몬 애드온(`cinammon-addon`)](https://github.com/yundo-m
 
 ```bash
 ./scripts/build-deb.sh
-sudo apt install -y ./dist/gnome-addon_0.1.1_all.deb
+sudo apt install -y ./dist/gnome-addon_0.1.2_all.deb
 ```
 
 ### 2) 스크립트로 직접 설치

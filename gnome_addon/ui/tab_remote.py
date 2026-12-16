@@ -16,10 +16,10 @@ def build_remote_tab() -> PageBox:
     page = PageBox()
     page.pack_start(
         HelpBanner(
-            "Chrome 원격 데스크톱(외부 Google 접속: 방식 1 가상세션 / 방식 2 현재화면 :0)과 GNOME 내장 RDP(내부망 3389)를 모두 선택해 사용할 수 있습니다.",
-            "• Chrome 원격 방식 1 (가상 세션 :20): Ubuntu 기본 Wayland를 그대로 유지하면서 별도 가상 데스크톱에 접속합니다.\n"
-            "• Chrome 원격 방식 2 (현재 화면 :0 실시간 공유): GDM3 세션을 Xorg로 전환하고 :0 패치를 적용하면 실제 모니터 화면을 실시간 공유합니다.\n"
-            "• GNOME 내장 RDP: 포트 3389로 Windows/macOS 원격 데스크톱 앱에서 Wayland 현재 화면에 바로 접속합니다.",
+            "Ubuntu 26.04 LTS (Wayland) 네이티브 GNOME RDP(포트 3389 · 로그인 화면 원격 로그인 지원)와 Chrome 원격 데스크톱을 모두 관리합니다.",
+            "• Ubuntu 26.04 추천: GNOME 내장 RDP(포트 3389)는 Wayland 현재 화면을 그대로 실시간 공유하며, GDM3 로그인 전 원격 로그인도 기본 지원합니다.\n"
+            "• Chrome 원격 방식 1 (가상 세션 :20): Ubuntu 26.04 Wayland 환경에서 Google 계정으로 외부 접속합니다.\n"
+            "• Chrome 원격 방식 2 (현재 화면 :0 실시간 공유): Xorg 세션이 존재하는 환경(예: Ubuntu 24.04 Xorg)에서만 활성화되며, 26.04 Wayland 전용 환경에서는 안전을 위해 Xorg 전환을 차단합니다.",
         ),
         False,
         True,
@@ -41,9 +41,9 @@ def build_remote_tab() -> PageBox:
 
     crd_pkg_act = ActionRow(
         "패키지 설치 및 서비스 제어",
-        "Ubuntu 24.04 libxtst6 호환 리패키징 설치 + apt-mark hold 후 Headless 등록·서비스를 제어합니다.",
+        "Ubuntu 26.04에서는 공식 .deb를 그대로 설치하고, 구버전 libxtst6 환경에서는 자동 호환 리패키징합니다.",
     )
-    crd_inst_btn = Gtk.Button(label="CRD 설치 (Ubuntu 24.04)")
+    crd_inst_btn = Gtk.Button(label="CRD 설치")
     crd_inst_btn.get_style_context().add_class("suggested-action")
     crd_start_btn = Gtk.Button(label="서비스 시작/재시작")
     crd_stop_btn = Gtk.Button(label="중지")
@@ -137,7 +137,7 @@ def build_remote_tab() -> PageBox:
         syncing["flag"] = True
         try:
             st = remote_desktop.get_status()
-            gdm_mode = "GDM3=Xorg 고정" if st.gdm_wayland_disabled else "GDM3=Wayland 기본"
+            gdm_mode = "GDM3=Xorg 고정" if st.gdm_wayland_disabled else ("Wayland 전용 (26.04+)" if not st.xorg_session_available else "GDM3=Wayland 기본")
             sess_row.set_value(f"{st.session_type.upper()} · {gdm_mode}")
 
             if st.crd_installed:
@@ -172,7 +172,8 @@ def build_remote_tab() -> PageBox:
             crd_stop_btn.set_sensitive(st.crd_service_active)
             crd_rem_btn.set_sensitive(st.crd_installed)
             mode1_btn.set_sensitive(st.crd_installed)
-            mode2_btn.set_sensitive(st.crd_installed)
+            mode2_btn.set_sensitive(st.crd_installed and st.xorg_session_available)
+            to_xorg_btn.set_sensitive(st.xorg_session_available)
             enable_rdp_btn.set_sensitive(st.grdctl_available)
             disable_rdp_btn.set_sensitive(st.grdctl_available)
             auto_off_btn.set_sensitive(st.gdm_autologin_enabled)

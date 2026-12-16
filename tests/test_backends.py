@@ -105,6 +105,12 @@ class TestRemoteDesktopBackend(unittest.TestCase):
             remote_desktop.build_crd_service_cmd("bad-action")
         self.assertIn("set-gdm-wayland", remote_desktop.build_gdm_wayland_cmd(False))
 
+        with tempfile.TemporaryDirectory() as tmp:
+            xs = Path(tmp)
+            self.assertFalse(remote_desktop.has_gnome_xorg_session(xs))
+            (xs / "ubuntu-xorg.desktop").write_text("[Desktop Entry]\n", encoding="utf-8")
+            self.assertTrue(remote_desktop.has_gnome_xorg_session(xs))
+
 
 class TestBrowsersAndAntigravity(unittest.TestCase):
     def test_apt_policy_parser(self) -> None:

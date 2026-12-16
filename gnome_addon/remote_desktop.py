@@ -45,6 +45,17 @@ class RemoteDesktopStatus:
     crd_host_registered: bool = False
     crd_display0_patched: bool = False
     crd_active_display: Optional[str] = None
+    xorg_session_available: bool = False
+
+
+def has_gnome_xorg_session(xsessions_dir: Path = Path("/usr/share/xsessions")) -> bool:
+    """Return True if a GNOME/Ubuntu Xorg desktop session file exists (absent on Ubuntu 26.04+ Wayland-only)."""
+    if not xsessions_dir.is_dir():
+        return False
+    return any(
+        (xsessions_dir / name).is_file()
+        for name in ("ubuntu.desktop", "ubuntu-xorg.desktop", "gnome-xorg.desktop")
+    )
 
 
 def current_username() -> str:
@@ -269,6 +280,7 @@ def get_status(
         crd_host_registered=crd_registered,
         crd_display0_patched=is_crd_display0_patched(crd_shared_lib),
         crd_active_display=_detect_crd_active_display(),
+        xorg_session_available=has_gnome_xorg_session(),
     )
 
 

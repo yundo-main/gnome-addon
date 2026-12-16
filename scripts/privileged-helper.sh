@@ -304,6 +304,14 @@ PYEOF
             echo "[오류] 지원하지 않는 모드입니다 (enable|disable): ${MODE}" >&2
             exit 1
         fi
+        if [[ "$MODE" == "disable" ]]; then
+            # Ubuntu 26.04 (GNOME 49+) dropped GNOME Xorg session; block disabling Wayland if no GNOME/Ubuntu Xorg xsession exists.
+            if [[ ! -f /usr/share/xsessions/ubuntu.desktop && ! -f /usr/share/xsessions/gnome-xorg.desktop && ! -f /usr/share/xsessions/ubuntu-xorg.desktop ]]; then
+                echo "[차단] 이 시스템(Ubuntu 26.04+ Wayland 전용)에는 GNOME Xorg 세션이 없어 Wayland를 끌 수 없습니다." >&2
+                echo "[안내] Ubuntu 26.04에서는 GNOME 내장 RDP(포트 3389) 또는 CRD 가상 세션 모드를 사용해 주세요." >&2
+                exit 1
+            fi
+        fi
         GDM_CONF="/etc/gdm3/custom.conf"
         if [[ ! -d /etc/gdm3 ]]; then
             echo "[오류] /etc/gdm3 디렉터리를 찾을 수 없습니다." >&2
@@ -367,21 +375,29 @@ PYEOF
         WORK_DIR="$(mktemp -d /tmp/gnome-crd-XXXXXX)"
         trap 'rm -rf "$WORK_DIR"' EXIT
         ORIG_DEB="${WORK_DIR}/crd_orig.deb"
-        REPACK_DIR="${WORK_DIR}/repack"
-        OUT_DEB="${WORK_DIR}/crd_ubuntu24.deb"
         echo "[진행] Chrome Remote Desktop 공식 .deb 다운로드 중..."
         curl -fL --retry 2 -o "$ORIG_DEB" "https://dl.google.com/linux/direct/chrome-remote-desktop_current_amd64.deb"
-        dpkg-deb -R "$ORIG_DEB" "$REPACK_DIR"
-        sed -i 's/libxtst6 (>= 2:1\.2\.5)/libxtst6 (>= 2:1.2.3)/g' "${REPACK_DIR}/DEBIAN/control"
-        dpkg-deb -b "$REPACK_DIR" "$OUT_DEB"
+
+        LIBXTST_VER="$(dpkg-query -W -f='${Version}' libxtst6 2>/dev/null || echo '0')"
         apt-get update
-        apt-get install -y "$OUT_DEB"
-        apt-mark hold chrome-remote-desktop
+        if dpkg --compare-versions "$LIBXTST_VER" ge "2:1.2.5"; then
+            echo "[정보] libxtst6 (${LIBXTST_VER}) 네이티브 호환 확인(Ubuntu 26.04+) — 공식 .deb 그대로 설치합니다."
+            apt-get install -y "$ORIG_DEB"
+        else
+            echo "[정보] libxtst6 (${LIBXTST_VER}) 구버전 감지 — 호환 리패키징 후 설치합니다."
+            REPACK_DIR="${WORK_DIR}/repack"
+            OUT_DEB="${WORK_DIR}/crd_compat.deb"
+            dpkg-deb -R "$ORIG_DEB" "$REPACK_DIR"
+            sed -i 's/libxtst6 (>= 2:1\.2\.5)/libxtst6 (>= 2:1.2.3)/g' "${REPACK_DIR}/DEBIAN/control"
+            dpkg-deb -b "$REPACK_DIR" "$OUT_DEB"
+            apt-get install -y "$OUT_DEB"
+            apt-mark hold chrome-remote-desktop
+        fi
         usermod -aG chrome-remote-desktop "$TARGET_USER" || true
         if [[ -f /etc/X11/Xwrapper.config ]]; then
             sed -i 's/^allowed_users=.*/allowed_users=anybody/' /etc/X11/Xwrapper.config
         fi
-        echo "[완료] Chrome Remote Desktop Ubuntu 24.04 호환 설치 완료"
+        echo "[완료] Chrome Remote Desktop 설치 완료"
         ;;
 
     remove-crd)

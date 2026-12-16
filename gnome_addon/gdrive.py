@@ -185,7 +185,7 @@ def launch_oauth_wizard(remote_name: str = "gdrive") -> bool:
         f"rclone config create {shlex.quote(clean)} drive; "
         "echo ''; echo '인증이 완료되면 Enter를 눌러 창을 닫으세요.'; read -r _"
     )
-    for term, flag in (("gnome-terminal", "--"), ("kgx", "--"), ("x-terminal-emulator", "-e"), ("xterm", "-e")):
+    for term, flag in (("ptyxis", "--"), ("gnome-terminal", "--"), ("kgx", "--"), ("x-terminal-emulator", "-e"), ("xterm", "-e")):
         if shutil.which(term):
             return launch_detached([term, flag, "bash", "-lc", script])
     return False
