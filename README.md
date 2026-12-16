@@ -1,0 +1,69 @@
+<p align="center">
+  <img src="assets/gnome-addon.svg" alt="우분투 그놈 애드온 아이콘" width="84" height="84">
+</p>
+
+<h1 align="center">우분투 그놈 애드온 (<code>gnome-addon</code>)</h1>
+
+<p align="center">
+  Ubuntu 24.04+ / GNOME (Wayland &amp; X11)용 독립 실행 GTK3 유틸리티 앱 (<code>v0.1.0</code>)
+</p>
+
+---
+
+Linux Mint용 [시나몬 애드온(`cinammon-addon`)](https://github.com/yundo-main/cinammon-addon)과 분리하여 **Ubuntu GNOME(Wayland 기본)** 환경에 네이티브하게 설계된 독립 프로젝트입니다.  
+`cinnamon`/`xapp` 의존성이 전혀 없는 순수 **Python 3 + GTK 3** 앱으로, 12가지 핵심 유틸리티를 한 창에서 관리합니다.
+
+## 주요 기능 (12개 메뉴)
+
+| # | 메뉴 | 핵심 기능 |
+|---:|---|---|
+| 1 | **한영키 최적화** | GNOME `org.gnome.desktop.input-sources` 오른쪽 `Alt`(한영)·`Ctrl`(한자) 매핑, `IBus Hangul` / `fcitx5` 원클릭 설치·`im-config` 자동 전환·지연 최적화, GNOME 키 길게 누르기 반복 속도 조절 |
+| 2 | **단축키 관리** | Windows 호환 프리셋(`Win+Shift+S` GNOME 스크린샷 UI, `Win+E` 파일 탐색기, `Win+L` 잠금, `Win+R` 실행, `Ctrl+Shift+Esc` 작업관리자), GNOME 시스템 및 사용자 전역 단축키 편집 |
+| 3 | **브라우저** | **Google Chrome** · **Naver Whale** 설치·업데이트·제거 및 APT 후보 버전 조회 |
+| 4 | **Antigravity IDE** | 로컬 `.deb` · `.tar.*` · `.zip` · `.AppImage` · 폴더 설치 및 앱 메뉴 바로가기 등록 |
+| 5 | **Google Drive** | `rclone` + `systemd --user` 기반 `~/GoogleDrive` 자동 마운트 및 **Nautilus(파일 탐색기)** 사이드바 북마크 연동 |
+| 6 | **원격 데스크톱 (RDP)** | Ubuntu 24.04+ GNOME 내장 RDP(`gnome-remote-desktop` / `grdctl`, 포트 3389) 제어, 접속 계정 설정, **GDM3 부팅 자동 로그인(`/etc/gdm3/custom.conf`) + 로그인 직후 자동 화면 잠금(`loginctl lock-session`)** |
+| 7 | **작업관리자** | `Ctrl+Shift+Esc` GNOME 단축키 연동 및 대상 선택(`시스템 감시`, `Mission Center`, `btop`, `htop`) |
+| 8 | **메모리 최적화** | RAM·캐시·스왑·ZRAM 현황 및 TOP 8 프로세스, 원클릭 캐시 정리(`drop_caches`), 안전 스왑 회수, `sysctl` 영구 튜닝, ZRAM(`zstd`) 활성화 |
+| 9 | **시스템 모니터** | 반투명 GTK3+Cairo 위젯으로 CPU·메모리 미니 그래프·온도·디스크(`/`)·**배터리 잔량 및 남은 시간(`upower` 폴백 포함)** 실시간 표시 (Wayland/X11 드래그 이동 지원) |
+| 10 | **폰트 관리** | Pretendard · D2Coding(GitHub 최신) · 나눔 · 본고딕 · JetBrains Mono 설치, **GNOME `org.gnome.desktop.interface`** 폰트 프리셋 적용·복원, 로컬 폰트 설치 |
+| 11 | **바탕화면 아이콘** | 원클릭 바로가기 생성 및 Ubuntu DING(`metadata::trusted` + `+x`) 자동 신뢰 설정 |
+| 12 | **프로그램 삭제** | **APT(`.deb`)** · **Snap** · **Flatpak** · **로컬 앱** 통합 검색 및 핵심 시스템/GNOME/Snap 런타임 보호 삭제 |
+
+---
+
+## 설치 및 실행 방법
+
+### 1) `.deb` 패키지 빌드 및 설치 (추천)
+
+```bash
+./scripts/build-deb.sh
+sudo apt install -y ./dist/gnome-addon_0.1.0_all.deb
+```
+
+### 2) 스크립트로 직접 설치
+
+```bash
+# 개발용 심볼릭 링크 설치
+sudo ./install.sh --dev
+
+# 시스템 복사 설치
+sudo ./install.sh
+
+# 제거
+sudo ./uninstall.sh
+```
+
+### 실행
+- 앱 메뉴에서 **우분투 그놈 애드온** 실행
+- 터미널: `gnome-addon` (또는 `python3 gnome_addon_app.py`)
+
+## 테스트 실행
+
+```bash
+python3 -m unittest discover -s tests -v
+```
+
+## 라이선스
+
+MIT License
