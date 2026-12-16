@@ -8,7 +8,7 @@ import gi
 gi.require_version("Gtk", "3.0")
 from gi.repository import GLib, Gtk
 
-from .. import remote_desktop
+from .. import desktop_icons, remote_desktop
 from .widgets import ActionRow, HelpBanner, LogConsole, PageBox, RowBox, StatusRow, SwitchRow
 
 
@@ -74,7 +74,8 @@ def build_remote_tab() -> PageBox:
     to_wayland_btn = Gtk.Button(label="기본 Wayland 복원")
     headless_btn = Gtk.Button(label="Google 등록 페이지")
     access_btn = Gtk.Button(label="접속 페이지")
-    for b in (to_xorg_btn, to_wayland_btn, headless_btn, access_btn):
+    desk_btn = Gtk.Button(label="바탕화면 아이콘")
+    for b in (to_xorg_btn, to_wayland_btn, headless_btn, access_btn, desk_btn):
         xorg_act.add_action(b)
     crd_sec.add_row(xorg_act)
 
@@ -217,6 +218,7 @@ def build_remote_tab() -> PageBox:
     to_wayland_btn.connect("clicked", lambda *_: log.run_command(remote_desktop.build_gdm_wayland_cmd(True), "GDM3 기본 Wayland 복원", on_complete=lambda _rc: refresh(), disable_widgets=busy))
     headless_btn.connect("clicked", lambda *_: remote_desktop.open_url(remote_desktop.CRD_HEADLESS_URL))
     access_btn.connect("clicked", lambda *_: remote_desktop.open_url(remote_desktop.CRD_ACCESS_URL))
+    desk_btn.connect("clicked", lambda *_: (lambda r: log.log_line(f"{'[완료]' if r[0] else '[오류]'} {r[1]}"))(desktop_icons.create_quick_preset("remote")))
 
     inst_grd_btn.connect("clicked", lambda *_: log.run_command(remote_desktop.build_install_grd_cmd(), "gnome-remote-desktop 설치", on_complete=lambda _rc: refresh(), disable_widgets=busy))
     enable_rdp_btn.connect("clicked", lambda *_: (log.log_line(remote_desktop.toggle_user_rdp(True)[1]), refresh()))

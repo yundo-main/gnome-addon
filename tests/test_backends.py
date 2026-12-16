@@ -145,6 +145,73 @@ class TestBrowsersAndAntigravity(unittest.TestCase):
             self.assertTrue(ok_rm)
             self.assertFalse(desk.exists())
 
+    def test_antigravity_app_and_ide_separation_and_sandbox_detection(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            app_src = root / "app_pkg"
+            ide_src = root / "ide_pkg"
+            app_src.mkdir()
+            ide_src.mkdir()
+
+            # Include chrome-sandbox (non-SUID) so executable discovery must skip it and detect sandbox need
+            for pkg_dir, exe_name in ((app_src, "antigravity-app"), (ide_src, "antigravity-ide")):
+                sb = pkg_dir / "chrome-sandbox"
+                sb.write_text("#!/bin/sh\nexit 0\n", encoding="utf-8")
+                sb.chmod(0o755)
+                exe = pkg_dir / exe_name
+                exe.write_text("#!/bin/sh\necho ok\n", encoding="utf-8")
+                exe.chmod(0o755)
+
+            app_dir, app_desk = root / "opt" / "app", root / "apps" / "antigravity-app.desktop"
+            ide_dir, ide_desk = root / "opt" / "ide", root / "apps" / "antigravity-ide.desktop"
+
+            ok_app, _ = antigravity.install_local_source(app_src, install_dir=app_dir, desktop_file=app_desk, product="app")
+            ok_ide, _ = antigravity.install_local_source(ide_src, install_dir=ide_dir, desktop_file=ide_desk, product="ide")
+            self.assertTrue(ok_app)
+            self.assertTrue(ok_ide)
+
+            st_app = antigravity.get_status(install_dir=app_dir, desktop_file=app_desk, product="app")
+            st_ide = antigravity.get_status(install_dir=ide_dir, desktop_file=ide_desk, product="ide")
+            self.assertEqual(st_app.product, "app")
+            self.assertEqual(st_ide.product, "ide")
+            assert st_app.executable_path is not None and st_ide.executable_path is not None
+            self.assertEqual(st_app.executable_path.name, "antigravity-app")
+            self.assertEqual(st_ide.executable_path.name, "antigravity-ide")
+            self.assertIn("Name[ko]=Antigravity 앱", app_desk.read_text(encoding="utf-8"))
+            self.assertIn("Name[ko]=Antigravity IDE", ide_desk.read_text(encoding="utf-8"))
+
+            # Verify AppArmor userns restriction triggers --no-sandbox detection
+            fake_sysctl = root / "userns_restrict"
+            fake_sysctl.write_text("1\n", encoding="utf-8")
+            self.assertTrue(antigravity.needs_no_sandbox(st_app.executable_path, sysctl_path=fake_sysctl))
+            fake_sysctl.write_text("0\n", encoding="utf-8")
+            self.assertFalse(antigravity.needs_no_sandbox(st_app.executable_path, sysctl_path=fake_sysctl))
+
+            # Uninstalling App does not affect IDE
+            ok_rm_app, _ = antigravity.uninstall_local(install_dir=app_dir, desktop_file=app_desk, product="app")
+            self.assertTrue(ok_rm_app)
+            self.assertFalse(antigravity.get_status(install_dir=app_dir, desktop_file=app_desk, product="app").installed)
+            self.assertTrue(antigravity.get_status(install_dir=ide_dir, desktop_file=ide_desk, product="ide").installed)
+
+            # Desktop classification skips url-handler/NoDisplay and separates App vs IDE
+            url_h = root / "antigravity-url-handler.desktop"
+            url_h.write_text("[Desktop Entry]\nType=Application\nName=URL\nExec=antigravity %U\nNoDisplay=true\n", encoding="utf-8")
+            self.assertIsNone(antigravity._classify_desktop_entry(url_h))
+
+            app_only = root / "antigravity.desktop"
+            app_only.write_text(
+                "[Desktop Entry]\nType=Application\nName=Antigravity\nComment=Google Antigravity Desktop App\nExec=antigravity\nCategories=Development;Utility;\n",
+                encoding="utf-8",
+            )
+            self.assertEqual(antigravity._classify_desktop_entry(app_only), "app")
+
+            ide_only = root / "antigravity-2.desktop"
+            ide_only.write_text(
+                "[Desktop Entry]\nType=Application\nName=Antigravity\nComment=Agentic IDE\nExec=antigravity\nCategories=Development;IDE;\n",
+                encoding="utf-8",
+            )
+            self.assertEqual(antigravity._classify_desktop_entry(ide_only), "ide")
+
 
 class TestGDriveAndTaskMgr(unittest.TestCase):
     def test_gdrive_unit_and_bookmark(self) -> None:
@@ -161,6 +228,7 @@ class TestGDriveAndTaskMgr(unittest.TestCase):
             self.assertTrue(gdrive.has_nautilus_bookmark(Path(tmp) / "GoogleDrive", bookmarks_file=bm))
 
     def test_taskmgr_target_roundtrip(self) -> None:
+        self.assertEqual(taskmgr.target_key_from_command("resources"), "resources")
         self.assertEqual(taskmgr.target_key_from_command("gnome-system-monitor"), "gnome_system_monitor")
         self.assertEqual(taskmgr.target_key_from_command(taskmgr.target_command_for("mission_center")), "mission_center")
 
@@ -214,6 +282,75 @@ class TestFontsDesktopIconsAndUninstaller(unittest.TestCase):
             assert p is not None
             self.assertEqual(len(desktop_icons.list_desktop_shortcuts(desk)), 1)
             self.assertTrue(desktop_icons.remove_desktop_shortcut(p)[0])
+
+    def test_desktop_icons_escaping_validation_and_presets(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            desk = root / "바탕화면"
+            desk.mkdir()
+            kor_dir = root / "문서 폴더"
+            kor_dir.mkdir()
+
+            # 1) URL with query params, percent encoding, and missing scheme
+            ok_u, _, p_u = desktop_icons.create_desktop_shortcut(
+                "웹 검색",
+                "url",
+                "example.com/search?q=한글%20테스트&a=1",
+                desktop_dir=desk,
+            )
+            self.assertTrue(ok_u)
+            assert p_u is not None
+            txt_u = p_u.read_text(encoding="utf-8")
+            self.assertIn("https://example.com/search?q=한글%%20테스트&a=1", txt_u)
+            self.assertTrue(desktop_icons.diagnose_desktop_shortcut(p_u, check_trust=False).ok)
+
+            # 2) Folder with Korean characters & space (must exist and pass validation)
+            ok_f, _, p_f = desktop_icons.create_desktop_shortcut("내 폴더", "folder", str(kor_dir), desktop_dir=desk)
+            self.assertTrue(ok_f)
+            assert p_f is not None
+            self.assertTrue(desktop_icons.diagnose_desktop_shortcut(p_f, check_trust=False).ok)
+
+            # Missing folder must be rejected
+            ok_missing_f, _, _ = desktop_icons.create_desktop_shortcut("없는 폴더", "folder", str(root / "no_such_dir"), desktop_dir=desk)
+            self.assertFalse(ok_missing_f)
+
+            # 3) Missing command must be rejected; shell command must be wrapped in sh -c
+            ok_bad_cmd, _, _ = desktop_icons.create_desktop_shortcut("없는 앱", "command", "definitely-not-a-real-binary-xyz", desktop_dir=desk)
+            self.assertFalse(ok_bad_cmd)
+
+            ok_sh, _, p_sh = desktop_icons.create_desktop_shortcut("셸 작업", "command", "echo hello && echo world", desktop_dir=desk)
+            self.assertTrue(ok_sh)
+            assert p_sh is not None
+            self.assertIn(" -c ", p_sh.read_text(encoding="utf-8"))
+            self.assertTrue(desktop_icons.diagnose_desktop_shortcut(p_sh, check_trust=False).ok)
+
+            # 4) Diagnose catches broken desktop file (missing binary, unescaped %, o+w, Exec=/usr/bin/true)
+            broken = desk / "broken.desktop"
+            broken.write_text(
+                "[Desktop Entry]\nType=Application\nName=Broken\nExec=no-such-bin-xyz %20\n",
+                encoding="utf-8",
+            )
+            broken.chmod(0o666)
+            diag = desktop_icons.diagnose_desktop_shortcut(broken, check_trust=False)
+            self.assertFalse(diag.ok)
+            self.assertEqual(diag.status, "broken")
+            self.assertTrue(any("실행 권한" in i for i in diag.issues))
+            self.assertTrue(any("o+w" in i for i in diag.issues))
+            self.assertTrue(any("%2" in i for i in diag.issues))
+
+            dummy = desk / "dummy.desktop"
+            dummy.write_text("[Desktop Entry]\nType=Application\nName=Dummy\nExec=/usr/bin/true\n", encoding="utf-8")
+            dummy.chmod(0o755)
+            self.assertFalse(desktop_icons.diagnose_desktop_shortcut(dummy, check_trust=False).ok)
+
+            # 5) Presets: addon, gdrive, remote, taskmgr, monitor must produce valid launchable .desktop files
+            for key in ("addon", "gdrive", "remote", "taskmgr", "monitor"):
+                extra = {"mount_dir": root / "MyGoogleDrive"} if key == "gdrive" else {}
+                ok_p, msg_p, out_p = desktop_icons.create_quick_preset(key, desktop_dir=desk, **extra)
+                self.assertTrue(ok_p, f"preset {key} failed: {msg_p}")
+                assert out_p is not None
+                d_res = desktop_icons.diagnose_desktop_shortcut(out_p, check_trust=False)
+                self.assertTrue(d_res.ok, f"preset {key} diagnosis failed: {d_res.summary}")
 
     def test_uninstaller_apt_snap_flatpak_guards(self) -> None:
         self.assertTrue(uninstaller.is_protected_apt_package("ubuntu-desktop"))

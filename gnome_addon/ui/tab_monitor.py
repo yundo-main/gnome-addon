@@ -8,7 +8,7 @@ import gi
 gi.require_version("Gtk", "3.0")
 from gi.repository import GLib, Gtk
 
-from .. import monitor
+from .. import desktop_icons, monitor
 from .widgets import ActionRow, HelpBanner, LogConsole, PageBox, RowBox, StatusRow, SwitchRow
 
 
@@ -37,8 +37,9 @@ def build_monitor_tab() -> PageBox:
     start_btn.get_style_context().add_class("suggested-action")
     stop_btn = Gtk.Button(label="중지")
     stop_btn.get_style_context().add_class("destructive-action")
+    desk_btn = Gtk.Button(label="바탕화면 아이콘")
     ref_btn = Gtk.Button(label="새로고침")
-    for b in (start_btn, stop_btn, ref_btn):
+    for b in (start_btn, stop_btn, desk_btn, ref_btn):
         act.add_action(b)
     ctrl_sec.add_row(act)
 
@@ -147,6 +148,7 @@ def build_monitor_tab() -> PageBox:
     auto_sw.switch.connect("notify::active", lambda *_: None if syncing["flag"] else log.log_line(monitor.set_autostart(auto_sw.switch.get_active())[1]))
     start_btn.connect("clicked", lambda *_: (monitor.save_config(read_form()), log.log_line(monitor.start_monitor()[1]), GLib.timeout_add(450, lambda: (refresh(), False)[1])))
     stop_btn.connect("clicked", lambda *_: (log.log_line(monitor.stop_monitor()[1]), GLib.timeout_add(300, lambda: (refresh(), False)[1])))
+    desk_btn.connect("clicked", lambda *_: (lambda r: log.log_line(f"{'[완료]' if r[0] else '[오류]'} {r[1]}"))(desktop_icons.create_quick_preset("monitor")))
     apply_btn.connect("clicked", on_apply)
     ref_btn.connect("clicked", refresh)
 

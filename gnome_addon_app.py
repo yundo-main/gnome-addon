@@ -17,7 +17,7 @@ from gi.repository import Gio, Gtk
 
 from gnome_addon import __version__
 from gnome_addon.runner import detect_session_type
-from gnome_addon.ui.tab_antigravity import build_antigravity_tab
+from gnome_addon.ui.tab_antigravity import build_antigravity_app_tab, build_antigravity_ide_tab
 from gnome_addon.ui.tab_browsers import build_browsers_tab
 from gnome_addon.ui.tab_desktop_icons import build_desktop_icons_tab
 from gnome_addon.ui.tab_fonts import build_fonts_tab
@@ -81,7 +81,8 @@ class GnomeAddonWindow(Gtk.ApplicationWindow):
             ("hangul", "한영키 최적화", build_hangul_tab),
             ("shortcuts", "단축키 관리", build_shortcuts_tab),
             ("browsers", "브라우저", build_browsers_tab),
-            ("antigravity", "Antigravity IDE", build_antigravity_tab),
+            ("antigravity_app", "Antigravity 앱", build_antigravity_app_tab),
+            ("antigravity_ide", "Antigravity IDE", build_antigravity_ide_tab),
             ("gdrive", "Google Drive", build_gdrive_tab),
             ("remote", "원격 데스크톱", build_remote_tab),
             ("taskmgr", "작업관리자", build_taskmgr_tab),

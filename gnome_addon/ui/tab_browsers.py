@@ -8,7 +8,7 @@ import gi
 gi.require_version("Gtk", "3.0")
 from gi.repository import GLib, Gtk
 
-from .. import browsers
+from .. import browsers, desktop_icons
 from .widgets import ActionRow, HelpBanner, LogConsole, PageBox, StatusRow
 
 
@@ -40,15 +40,16 @@ def build_browsers_tab() -> PageBox:
         inst_btn.get_style_context().add_class("suggested-action")
         upd_btn = Gtk.Button(label="업데이트")
         run_btn = Gtk.Button(label="실행")
+        desk_btn = Gtk.Button(label="바탕화면 아이콘")
         rem_btn = Gtk.Button(label="제거")
         rem_btn.get_style_context().add_class("destructive-action")
-        for b in (inst_btn, upd_btn, run_btn, rem_btn):
+        for b in (inst_btn, upd_btn, run_btn, desk_btn, rem_btn):
             act.add_action(b)
             all_buttons.append(b)
         sec.add_row(act)
         controls[b_key] = {
             "st_row": st_row, "ver_row": ver_row,
-            "inst_btn": inst_btn, "upd_btn": upd_btn, "run_btn": run_btn, "rem_btn": rem_btn,
+            "inst_btn": inst_btn, "upd_btn": upd_btn, "run_btn": run_btn, "desk_btn": desk_btn, "rem_btn": rem_btn,
         }
 
     ref_sec = page.add_section("상태 갱신")
@@ -74,6 +75,7 @@ def build_browsers_tab() -> PageBox:
             c["inst_btn"].set_sensitive(not st.installed)
             c["upd_btn"].set_sensitive(st.installed)
             c["run_btn"].set_sensitive(st.installed)
+            c["desk_btn"].set_sensitive(st.installed)
             c["rem_btn"].set_sensitive(st.installed)
 
     for b_key, display_name, _pkg, _bin in browsers.BROWSERS:
@@ -82,6 +84,7 @@ def build_browsers_tab() -> PageBox:
         c["upd_btn"].connect("clicked", lambda *_a, k=b_key, n=display_name: log.run_command(browsers.build_update_cmd(k), f"{n} 업데이트", on_complete=lambda _rc: refresh(), disable_widgets=all_buttons))
         c["rem_btn"].connect("clicked", lambda *_a, k=b_key, n=display_name: log.run_command(browsers.build_remove_cmd(k), f"{n} 제거", on_complete=lambda _rc: refresh(), disable_widgets=all_buttons))
         c["run_btn"].connect("clicked", lambda *_a, k=b_key, n=display_name: log.log_line(f"[실행] {n}" if browsers.launch_browser(k) else f"[오류] {n} 실행 실패"))
+        c["desk_btn"].connect("clicked", lambda *_a, k=b_key: (lambda r: log.log_line(f"{'[완료]' if r[0] else '[오류]'} {r[1]}"))(desktop_icons.create_quick_preset(k)))
 
     ref_btn.connect("clicked", refresh)
     GLib.idle_add(lambda: (refresh(), False)[1])

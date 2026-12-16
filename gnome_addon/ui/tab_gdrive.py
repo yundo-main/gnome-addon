@@ -10,7 +10,7 @@ import gi
 gi.require_version("Gtk", "3.0")
 from gi.repository import Gtk
 
-from .. import gdrive
+from .. import desktop_icons, gdrive
 from .widgets import ActionRow, HelpBanner, LogConsole, PageBox, RowBox, StatusRow, SwitchRow
 
 
@@ -65,9 +65,10 @@ def build_gdrive_tab() -> PageBox:
     mnt_btn = Gtk.Button(label="마운트 연결")
     mnt_btn.get_style_context().add_class("suggested-action")
     open_btn = Gtk.Button(label="탐색기 열기")
+    desk_btn = Gtk.Button(label="바탕화면 아이콘")
     unmnt_btn = Gtk.Button(label="연결 해제")
     unmnt_btn.get_style_context().add_class("destructive-action")
-    for b in (mnt_btn, open_btn, unmnt_btn):
+    for b in (mnt_btn, open_btn, desk_btn, unmnt_btn):
         mnt_act.add_action(b)
     cfg_sec.add_row(mnt_act)
 
@@ -110,6 +111,12 @@ def build_gdrive_tab() -> PageBox:
     auth_btn.connect("clicked", lambda *_: log.log_line("[안내] 터미널 인증 마법사를 열었습니다. 완료 후 '새로고침'을 누르세요." if gdrive.launch_oauth_wizard() else "[오류] 터미널 실행 실패"))
     mnt_btn.connect("clicked", on_mount)
     open_btn.connect("clicked", lambda *_: gdrive.open_mount_folder(Path(dir_entry.get_text().strip() or str(gdrive.DEFAULT_MOUNT_DIR))))
+    desk_btn.connect(
+        "clicked",
+        lambda *_: (lambda r: log.log_line(f"{'[완료]' if r[0] else '[오류]'} {r[1]}"))(
+            desktop_icons.create_quick_preset("gdrive", mount_dir=Path(dir_entry.get_text().strip() or str(gdrive.DEFAULT_MOUNT_DIR)))
+        ),
+    )
     unmnt_btn.connect("clicked", lambda *_: (log.log_line(gdrive.unmount_gdrive(disable_autostart=not auto_sw.switch.get_active())[1]), refresh()))
     ref_btn.connect("clicked", refresh)
 

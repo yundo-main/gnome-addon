@@ -86,12 +86,12 @@ Recommends: rclone, fuse3, flatpak, gnome-remote-desktop, upower
 Maintainer: yundo-main <yundo-main@users.noreply.github.com>
 Description: Ubuntu 26.04 GNOME Utility Suite (Standalone GTK3 App)
  A unified standalone GTK3 utility suite targeting Ubuntu 26.04 LTS GNOME
- (Wayland, backward-compatible with 24.04) providing 12 tools: Hangul input
+ (Wayland, backward-compatible with 24.04) providing 13 tools: Hangul input
  & key repeat optimization, Windows-style GNOME shortcuts, Chrome/Whale
- installer, Antigravity IDE local installer, Google Drive rclone mount,
+ installer, separated Antigravity App & Antigravity IDE installers, Google Drive rclone mount,
  GNOME RDP & Chrome Remote Desktop + GDM3 auto-login/lock, task manager,
  memory optimizer & ZRAM, CPU/RAM/Battery monitor widget, Korean/dev font
- manager, desktop icon creator, and safe APT/Snap/Flatpak uninstaller.
+ manager, desktop icon creator & launcher diagnostics, and safe APT/Snap/Flatpak uninstaller.
 EOF
 
 cat <<'EOF' > "${STAGE_DIR}/DEBIAN/postinst"

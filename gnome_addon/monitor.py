@@ -15,7 +15,7 @@ from dataclasses import asdict, dataclass
 from pathlib import Path
 from typing import Optional
 
-from .runner import PROJECT_ROOT, launch_detached, run_sync
+from .runner import PROJECT_ROOT, format_desktop_exec_cmd, launch_detached, run_sync
 
 CONFIG_DIR = Path.home() / ".config" / "gnome-addon"
 MONITOR_CONFIG_FILE = CONFIG_DIR / "monitor.json"
@@ -402,9 +402,10 @@ def get_running_pid(pid_file: Path = MONITOR_PID_FILE) -> Optional[int]:
 
 def render_autostart_desktop(script_path: Path = MONITOR_SCRIPT) -> str:
     py = shutil.which("python3") or sys.executable or "/usr/bin/python3"
-    exec_cmd = f"{shlex.quote(py)} {shlex.quote(str(script_path.resolve()))}"
+    exec_cmd = format_desktop_exec_cmd([py, str(script_path.resolve())])
     return (
         "[Desktop Entry]\n"
+        "Version=1.0\n"
         "Type=Application\n"
         "Name=시스템 모니터 위젯 (GNOME Addon)\n"
         "Comment=CPU·메모리·배터리 실시간 상태 위젯\n"

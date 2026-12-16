@@ -122,3 +122,28 @@ def launch_detached(cmd: Sequence[str], env: Optional[dict[str, str]] = None) ->
         return True
     except OSError:
         return False
+
+
+_DESKTOP_EXEC_RESERVED = set(' \t\n"\'\\><~|&;$*?()#`=')
+
+
+def format_desktop_exec_arg(arg: str) -> str:
+    """Escape a single argument for a FreeDesktop .desktop Exec= line (GKeyFile-safe)."""
+    escaped_pct = arg.replace("%", "%%")
+    needs_quote = (not escaped_pct) or any(ch in _DESKTOP_EXEC_RESERVED or ord(ch) > 127 for ch in escaped_pct)
+    if not needs_quote:
+        return escaped_pct
+    inner = (
+        escaped_pct
+        .replace("\\", "\\\\")
+        .replace('"', '\\"')
+        .replace("$", "\\$")
+        .replace("`", "\\`")
+    )
+    return f'"{inner}"'.replace("\\", "\\\\")
+
+
+def format_desktop_exec_cmd(args: Sequence[str], suffix: str = "") -> str:
+    """Format an argv list into a FreeDesktop .desktop Exec= value."""
+    joined = " ".join(format_desktop_exec_arg(str(a)) for a in args)
+    return f"{joined} {suffix}".strip() if suffix else joined
