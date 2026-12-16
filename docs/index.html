@@ -348,7 +348,7 @@
       <nav class="nav-links">
         <a href="#download">다운로드</a>
         <a href="#package">패키지 정보</a>
-        <a href="#features">12개 기능</a>
+        <a href="#features">13개 기능</a>
         <a href="#changelog">변경 이력</a>
         <a href="https://github.com/yundo-main/gnome-addon" target="_blank" rel="noopener">GitHub</a>
       </nav>
@@ -359,19 +359,19 @@
     <section class="hero">
       <img class="hero-icon" src="./icon.svg" alt="우분투 그놈 애드온 아이콘" />
       <div class="badges">
-        <span class="badge">최신 버전 v0.1.2</span>
+        <span class="badge">최신 버전 v0.1.3</span>
         <span class="badge neutral">Ubuntu 26.04 LTS (GNOME · Wayland)</span>
         <span class="badge neutral">Ubuntu 24.04 호환</span>
         <span class="badge neutral">Architecture: all (.deb)</span>
       </div>
       <h1>우분투 그놈 애드온</h1>
       <p class="lead">
-        <strong>Ubuntu 26.04 LTS (GNOME · Wayland 네이티브)</strong> 환경에 맞춰 설계된 12가지 한국어·개발자 유틸리티.<br />
-        한영키·단축키·Google Drive·GNOME RDP/Chrome 원격·배터리/CPU 모니터·메모리·APT/Snap 삭제를 한 앱에서 관리합니다.
+        <strong>Ubuntu 26.04 LTS (GNOME · Wayland 네이티브)</strong> 환경에 맞춰 설계된 13가지 한국어·개발자 유틸리티.<br />
+        한영키·단축키·Antigravity 앱/IDE·Google Drive·GNOME RDP/Chrome 원격·배터리/CPU 모니터·메모리·APT/Snap 삭제를 한 앱에서 관리합니다.
       </p>
       <div class="cta-row">
-        <a class="btn btn-primary" href="https://github.com/yundo-main/gnome-addon/releases/latest/download/gnome-addon_0.1.2_all.deb">
-          ⬇ .deb 패키지 다운로드 (v0.1.2)
+        <a class="btn btn-primary" href="https://github.com/yundo-main/gnome-addon/releases/latest/download/gnome-addon_0.1.3_all.deb">
+          ⬇ .deb 패키지 다운로드 (v0.1.3)
         </a>
         <a class="btn btn-secondary" href="https://github.com/yundo-main/gnome-addon/releases" target="_blank" rel="noopener">
           릴리스 목록 보기
@@ -382,7 +382,7 @@
       </div>
       <div class="meta-strip">
         <span>📦 패키지명: <code>gnome-addon</code></span>
-        <span>⚖️ 순수 Python3 + GTK3 (~55 KB, xapp 의존 없음)</span>
+        <span>⚖️ 순수 Python3 + GTK3 (~65 KB, xapp 의존 없음)</span>
         <span>🔐 allowlist 기반 <code>pkexec</code> 권한 상승</span>
       </div>
     </section>
@@ -394,10 +394,10 @@
       <div class="split-grid">
         <div class="card">
           <h3>1. <code>.deb</code> 파일로 바로 설치 (추천)</h3>
-          <p><code>gnome-addon_0.1.2_all.deb</code>를 내려받은 뒤 터미널(또는 소프트웨어 설치)에서 실행하세요.</p>
+          <p><code>gnome-addon_0.1.3_all.deb</code>를 내려받은 뒤 터미널(또는 소프트웨어 설치)에서 실행하세요.</p>
           <div class="code-wrap">
-            <button class="copy-btn" data-copy="sudo apt install -y ./gnome-addon_0.1.2_all.deb">복사</button>
-            <pre>sudo apt install -y ./gnome-addon_0.1.2_all.deb</pre>
+            <button class="copy-btn" data-copy="sudo apt install -y ./gnome-addon_0.1.3_all.deb">복사</button>
+            <pre>sudo apt install -y ./gnome-addon_0.1.3_all.deb</pre>
           </div>
           <p style="margin-top:12px;">설치 후 앱 메뉴에서 <strong>우분투 그놈 애드온</strong>을 열거나 아래 명령으로 실행합니다.</p>
           <div class="code-wrap">
@@ -413,11 +413,11 @@
             <button class="copy-btn" data-copy="git clone https://github.com/yundo-main/gnome-addon.git
 cd gnome-addon
 ./scripts/build-deb.sh
-sudo apt install -y ./dist/gnome-addon_0.1.2_all.deb">복사</button>
+sudo apt install -y ./dist/gnome-addon_0.1.3_all.deb">복사</button>
             <pre>git clone https://github.com/yundo-main/gnome-addon.git
 cd gnome-addon
 ./scripts/build-deb.sh
-sudo apt install -y ./dist/gnome-addon_0.1.2_all.deb</pre>
+sudo apt install -y ./dist/gnome-addon_0.1.3_all.deb</pre>
           </div>
           <p style="margin-top:12px;">패키지 제거: <code>sudo apt remove gnome-addon</code></p>
         </div>
@@ -433,7 +433,7 @@ sudo apt install -y ./dist/gnome-addon_0.1.2_all.deb</pre>
           <h3>📦 패키지 메타데이터</h3>
           <table class="spec-table">
             <tr><th>패키지명</th><td>gnome-addon</td></tr>
-            <tr><th>버전</th><td>0.1.2</td></tr>
+            <tr><th>버전</th><td>0.1.3</td></tr>
             <tr><th>대상 OS</th><td>Ubuntu 26.04 LTS (24.04 호환)</td></tr>
             <tr><th>아키텍처</th><td>all (CPU 무관)</td></tr>
             <tr><th>필수 의존성</th><td>python3 (&gt;= 3.10), python3-gi, gir1.2-gtk-3.0, python3-cairo, pkexec | polkitd, curl</td></tr>
@@ -461,7 +461,7 @@ sudo apt install -y ./dist/gnome-addon_0.1.2_all.deb</pre>
     </section>
 
     <section id="features">
-      <h2 class="section-title">포함된 12가지 기능</h2>
+      <h2 class="section-title">포함된 13가지 기능</h2>
       <p class="section-sub">Ubuntu GNOME(Wayland &amp; X11) 환경에 맞춰 설계된 독립 유틸리티 모듈입니다.</p>
 
       <div class="features-grid">
@@ -486,28 +486,36 @@ sudo apt install -y ./dist/gnome-addon_0.1.2_all.deb</pre>
           <div class="feat-head"><h4>브라우저</h4><span class="feat-num">03</span></div>
           <ul>
             <li>Google Chrome · Naver Whale 설치 및 APT 최신 버전 조회</li>
-            <li>공식 APT 저장소 자동 등록, 원클릭 업데이트 · 제거</li>
+            <li>공식 APT 저장소 자동 등록, 원클릭 업데이트 · 바탕화면 아이콘 생성</li>
           </ul>
         </div>
 
         <div class="feat-card">
-          <div class="feat-head"><h4>Antigravity IDE</h4><span class="feat-num">04</span></div>
+          <div class="feat-head"><h4>Antigravity 앱</h4><span class="feat-num">04</span></div>
           <ul>
-            <li>로컬 <code>.deb</code>, <code>.tar.*</code>, <code>.zip</code>, <code>.AppImage</code>, 폴더 설치</li>
-            <li>GNOME 앱 메뉴 바로가기 자동 등록 및 빠른 실행</li>
+            <li>Antigravity 앱 독립 설치 (<code>~/.local/opt/antigravity-app</code>)</li>
+            <li>AppArmor <code>--no-sandbox</code> 자동 대응 · 앱 메뉴 및 바탕화면 등록</li>
           </ul>
         </div>
 
         <div class="feat-card">
-          <div class="feat-head"><h4>Google Drive</h4><span class="feat-num">05</span></div>
+          <div class="feat-head"><h4>Antigravity IDE</h4><span class="feat-num">05</span></div>
+          <ul>
+            <li>로컬 <code>.deb</code>, <code>.tar.*</code>, <code>.zip</code>, <code>.AppImage</code>, 폴더 독립 설치</li>
+            <li>AppArmor <code>--no-sandbox</code> 자동 대응 · 앱 메뉴 및 바탕화면 등록</li>
+          </ul>
+        </div>
+
+        <div class="feat-card">
+          <div class="feat-head"><h4>Google Drive</h4><span class="feat-num">06</span></div>
           <ul>
             <li><code>rclone</code> + <code>systemd --user</code> 기반 <code>~/GoogleDrive</code> 자동 마운트</li>
-            <li>Nautilus(파일 탐색기) 사이드바 북마크 자동 연동</li>
+            <li>Nautilus(파일 탐색기) 사이드바 북마크 및 바탕화면 폴더 아이콘 생성</li>
           </ul>
         </div>
 
         <div class="feat-card">
-          <div class="feat-head"><h4>원격 데스크톱</h4><span class="feat-num">06</span></div>
+          <div class="feat-head"><h4>원격 데스크톱</h4><span class="feat-num">07</span></div>
           <ul>
             <li><strong>GNOME 내장 RDP(3389)</strong> Wayland 현재 화면 실시간 공유</li>
             <li><strong>Chrome Remote Desktop</strong> 26.04 네이티브 설치 · 방식 1(가상 :20) / 방식 2(Xorg :0) 분기</li>
@@ -516,15 +524,15 @@ sudo apt install -y ./dist/gnome-addon_0.1.2_all.deb</pre>
         </div>
 
         <div class="feat-card">
-          <div class="feat-head"><h4>작업관리자</h4><span class="feat-num">07</span></div>
+          <div class="feat-head"><h4>작업관리자</h4><span class="feat-num">08</span></div>
           <ul>
             <li><code>Ctrl+Shift+Esc</code> GNOME 전역 단축키 원클릭 등록</li>
-            <li>시스템 감시 · Mission Center(Flatpak) · <code>btop</code> · <code>htop</code> (<code>ptyxis</code> 지원)</li>
+            <li><strong>리소스(resources)</strong> · 시스템 감시 · Mission Center · <code>btop</code> · <code>htop</code></li>
           </ul>
         </div>
 
         <div class="feat-card">
-          <div class="feat-head"><h4>메모리 최적화</h4><span class="feat-num">08</span></div>
+          <div class="feat-head"><h4>메모리 최적화</h4><span class="feat-num">09</span></div>
           <ul>
             <li>RAM · 캐시 · 스왑 · ZRAM 현황 및 TOP 8 프로세스 표시</li>
             <li>원클릭 캐시 정리, 안전 스왑 회수, 커널 튜닝, ZRAM(<code>zstd</code>)</li>
@@ -532,15 +540,15 @@ sudo apt install -y ./dist/gnome-addon_0.1.2_all.deb</pre>
         </div>
 
         <div class="feat-card">
-          <div class="feat-head"><h4>시스템 모니터</h4><span class="feat-num">09</span></div>
+          <div class="feat-head"><h4>시스템 모니터</h4><span class="feat-num">10</span></div>
           <ul>
             <li>CPU · 메모리 미니 그래프, 온도, 디스크, <strong>배터리 잔량·남은 시간</strong></li>
-            <li><code>upower</code> 폴백, Wayland 드래그 이동(<code>begin_move_drag</code>) 지원</li>
+            <li><code>upower</code> 폴백, Wayland 드래그 이동 및 바탕화면 아이콘 생성 지원</li>
           </ul>
         </div>
 
         <div class="feat-card">
-          <div class="feat-head"><h4>폰트 관리</h4><span class="feat-num">10</span></div>
+          <div class="feat-head"><h4>폰트 관리</h4><span class="feat-num">11</span></div>
           <ul>
             <li>Pretendard · D2Coding(GitHub 최신) · 나눔 · 본고딕 · JetBrains Mono</li>
             <li><code>org.gnome.desktop.interface</code> 폰트 프리셋 적용 및 로컬 폰트 설치</li>
@@ -548,15 +556,15 @@ sudo apt install -y ./dist/gnome-addon_0.1.2_all.deb</pre>
         </div>
 
         <div class="feat-card">
-          <div class="feat-head"><h4>바탕화면 아이콘</h4><span class="feat-num">11</span></div>
+          <div class="feat-head"><h4>바탕화면 아이콘</h4><span class="feat-num">12</span></div>
           <ul>
-            <li>주요 앱 및 사용자 명령·URL·폴더 바로가기 생성</li>
-            <li>Ubuntu DING 신뢰 속성(<code>metadata::trusted</code>) 및 실행 권한 자동 부여</li>
+            <li>주요 앱·기능 원클릭 생성 및 설치된 앱 목록 추가</li>
+            <li>Ubuntu DING 신뢰 속성 자동 부여 및 <strong>실행 불가 아이콘 자동 점검·복구·테스트</strong></li>
           </ul>
         </div>
 
         <div class="feat-card">
-          <div class="feat-head"><h4>프로그램 삭제</h4><span class="feat-num">12</span></div>
+          <div class="feat-head"><h4>프로그램 삭제</h4><span class="feat-num">13</span></div>
           <ul>
             <li><strong>APT(<code>.deb</code>) · Snap · Flatpak · 로컬 앱</strong> 통합 검색·삭제</li>
             <li><code>ubuntu-desktop</code>, <code>gnome-shell</code>, <code>core24</code> 등 핵심 패키지 보호</li>
@@ -569,6 +577,7 @@ sudo apt install -y ./dist/gnome-addon_0.1.2_all.deb</pre>
       <h2 class="section-title">변경 이력</h2>
       <p class="section-sub">우분투 그놈 애드온 릴리스 내역입니다.</p>
       <ul class="changelog">
+        <li><span class="ver-tag">v0.1.3</span><span><strong>Antigravity 앱 / IDE 메뉴 분리</strong>(AppArmor <code>--no-sandbox</code> 자동 대응), <strong>바탕화면 아이콘 실행 진단·복구</strong> 강화, 작업관리자 <code>리소스(resources)</code> 지원 추가</span></li>
         <li><span class="ver-tag">v0.1.2</span><span><strong>Ubuntu 26.04 LTS 최적화</strong>: Wayland 전용 Xorg 안전 가드, <code>libxtst6</code> 자동 분기 네이티브 CRD 설치, <code>ptyxis</code> 기본 터미널 및 <code>polkitd</code> 반영, 다운로드 페이지 추가</span></li>
         <li><span class="ver-tag">v0.1.1</span><span>원격 데스크톱 탭에 Chrome Remote Desktop 방식 1(가상 `:20`) / 방식 2(현재 화면 `:0` + GDM3 Xorg 전환) 선택 기능 추가</span></li>
         <li><span class="ver-tag">v0.1.0</span><span>Ubuntu GNOME 전용 순수 GTK 3 독립 앱 최초 릴리스 (12개 기능, APT/Snap/Flatpak 삭제, GNOME RDP + GDM3 자동 로그인/잠금)</span></li>

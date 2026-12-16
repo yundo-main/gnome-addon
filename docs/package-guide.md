@@ -4,7 +4,7 @@
 
 - **웹 다운로드 페이지 (GitHub Pages)**: https://yundo-main.github.io/gnome-addon/
 - **GitHub Releases**: https://github.com/yundo-main/gnome-addon/releases
-- **최신 `.deb` 직접 다운로드**: https://github.com/yundo-main/gnome-addon/releases/latest/download/gnome-addon_0.1.2_all.deb
+- **최신 `.deb` 직접 다운로드**: https://github.com/yundo-main/gnome-addon/releases/latest/download/gnome-addon_0.1.3_all.deb
 
 ---
 
@@ -13,7 +13,7 @@
 | 항목 | 내용 |
 |---|---|
 | 패키지명 | `gnome-addon` |
-| 현재 버전 | `0.1.2` |
+| 현재 버전 | `0.1.3` |
 | 대상 OS | Ubuntu 26.04 LTS (Ubuntu 24.04 호환) |
 | 아키텍처 | `all` (순수 Python 3 + GTK 3, CPU 무관) |
 | 패키지 크기 | 약 55 KB |
@@ -28,7 +28,7 @@
 ### 방법 A: 릴리스 `.deb` 다운로드 후 설치 (추천)
 
 ```bash
-sudo apt install -y ~/Downloads/gnome-addon_0.1.2_all.deb
+sudo apt install -y ~/Downloads/gnome-addon_0.1.3_all.deb
 ```
 
 ### 방법 B: GitHub 소스에서 직접 빌드
@@ -37,7 +37,7 @@ sudo apt install -y ~/Downloads/gnome-addon_0.1.2_all.deb
 git clone https://github.com/yundo-main/gnome-addon.git
 cd gnome-addon
 ./scripts/build-deb.sh
-sudo apt install -y ./dist/gnome-addon_0.1.2_all.deb
+sudo apt install -y ./dist/gnome-addon_0.1.3_all.deb
 ```
 
 ### 제거

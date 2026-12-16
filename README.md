@@ -5,7 +5,7 @@
 <h1 align="center">우분투 그놈 애드온 (<code>gnome-addon</code>)</h1>
 
 <p align="center">
-  Ubuntu 26.04 LTS / GNOME (Wayland 네이티브, 24.04 호환)용 독립 실행 GTK3 유틸리티 앱 (<code>v0.1.2</code>)
+  Ubuntu 26.04 LTS / GNOME (Wayland 네이티브, 24.04 호환)용 독립 실행 GTK3 유틸리티 앱 (<code>v0.1.3</code>)
 </p>
 
 <p align="center">
@@ -46,7 +46,7 @@ Linux Mint용 [시나몬 애드온(`cinammon-addon`)](https://github.com/yundo-m
 
 ```bash
 ./scripts/build-deb.sh
-sudo apt install -y ./dist/gnome-addon_0.1.2_all.deb
+sudo apt install -y ./dist/gnome-addon_0.1.3_all.deb
 ```
 
 ### 2) 스크립트로 직접 설치
