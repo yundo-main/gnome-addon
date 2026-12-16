@@ -1,0 +1,40 @@
+Architectures: all amd64 arm64
+Codename: stable
+Components: main
+Date: Wed, 16 Dec 2026 08:18:05 +0000
+Description: Signed APT repository for GNOME Addon (Ubuntu 26.04 LTS / GNOME)
+Label: GNOME Addon APT Repository
+Origin: yundo-main
+Suite: stable
+MD5Sum:
+ 5357b25818e126bbbace1cd25932c4b1              248 Release
+ 9187a2cb1c4221a75a969bf681955049             1174 main/binary-all/Packages
+ ad8dcd041391590dc934aa6f764ef493              788 main/binary-all/Packages.gz
+ 9187a2cb1c4221a75a969bf681955049             1174 main/binary-amd64/Packages
+ ad8dcd041391590dc934aa6f764ef493              788 main/binary-amd64/Packages.gz
+ 9187a2cb1c4221a75a969bf681955049             1174 main/binary-arm64/Packages
+ ad8dcd041391590dc934aa6f764ef493              788 main/binary-arm64/Packages.gz
+SHA1:
+ 56445d854b1cf9222ce325991702482fab10dec1              248 Release
+ 407ee008652d4328ebb8399b17c27a0ab8e975b6             1174 main/binary-all/Packages
+ 0d5ab445bf66cac653d38dda2f1752c7f00f8879              788 main/binary-all/Packages.gz
+ 407ee008652d4328ebb8399b17c27a0ab8e975b6             1174 main/binary-amd64/Packages
+ 0d5ab445bf66cac653d38dda2f1752c7f00f8879              788 main/binary-amd64/Packages.gz
+ 407ee008652d4328ebb8399b17c27a0ab8e975b6             1174 main/binary-arm64/Packages
+ 0d5ab445bf66cac653d38dda2f1752c7f00f8879              788 main/binary-arm64/Packages.gz
+SHA256:
+ 5d848176be94f72fab9ffa5800ee175bf6d4729dc95e714849cf01b3ab4274b1              248 Release
+ 8b8e8b731b483aedd2af57adc7458e42bb59ee0d6cf542d8278c7bd16746014e             1174 main/binary-all/Packages
+ 7593192bad2df0832c96daf1ed93825464c59b251ec89d02cfccab2f63cb285a              788 main/binary-all/Packages.gz
+ 8b8e8b731b483aedd2af57adc7458e42bb59ee0d6cf542d8278c7bd16746014e             1174 main/binary-amd64/Packages
+ 7593192bad2df0832c96daf1ed93825464c59b251ec89d02cfccab2f63cb285a              788 main/binary-amd64/Packages.gz
+ 8b8e8b731b483aedd2af57adc7458e42bb59ee0d6cf542d8278c7bd16746014e             1174 main/binary-arm64/Packages
+ 7593192bad2df0832c96daf1ed93825464c59b251ec89d02cfccab2f63cb285a              788 main/binary-arm64/Packages.gz
+SHA512:
+ 20dcb58121e7515691fc01320586133359aeb1d4e96a63e7dd7006fb298fa1084e213efdf58f2b3a5aaf5b16fd0a4416967e0d689a90bda6280c564e948fe12f              248 Release
+ b47bd4dd3452113a9782b7621df904c56ac89f9be09b92ae612301bc0b5ede78e7d535fae05536ecf2c7efd328b049ec3e56820f076eba5f35f3198509608d29             1174 main/binary-all/Packages
+ 44289fe93e067ccce05cd97f1a48618e47f6e35804f0be9b2a6cca67d000cc03df7aa9969a6b09d5a7ddcd6dc2c4dbb8112ea2ddbe4f0a18bf8a8acff1d6c628              788 main/binary-all/Packages.gz
+ b47bd4dd3452113a9782b7621df904c56ac89f9be09b92ae612301bc0b5ede78e7d535fae05536ecf2c7efd328b049ec3e56820f076eba5f35f3198509608d29             1174 main/binary-amd64/Packages
+ 44289fe93e067ccce05cd97f1a48618e47f6e35804f0be9b2a6cca67d000cc03df7aa9969a6b09d5a7ddcd6dc2c4dbb8112ea2ddbe4f0a18bf8a8acff1d6c628              788 main/binary-amd64/Packages.gz
+ b47bd4dd3452113a9782b7621df904c56ac89f9be09b92ae612301bc0b5ede78e7d535fae05536ecf2c7efd328b049ec3e56820f076eba5f35f3198509608d29             1174 main/binary-arm64/Packages
+ 44289fe93e067ccce05cd97f1a48618e47f6e35804f0be9b2a6cca67d000cc03df7aa9969a6b09d5a7ddcd6dc2c4dbb8112ea2ddbe4f0a18bf8a8acff1d6c628              788 main/binary-arm64/Packages.gz

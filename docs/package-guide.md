@@ -3,6 +3,8 @@
 **Ubuntu 26.04 LTS (GNOME 49/50 · Wayland 전용)** 대상 독립 실행 GTK 3 유틸리티 앱 `.deb` 패키지의 다운로드, 설치, 내부 구성 및 보안 구조 안내입니다 *(Ubuntu 24.04 LTS 하위 호환)*.
 
 - **웹 다운로드 페이지 (GitHub Pages)**: https://yundo-main.github.io/gnome-addon/
+- **APT 자동 설치 스크립트**: https://yundo-main.github.io/gnome-addon/install.sh
+- **공식 서명 APT 저장소**: https://yundo-main.github.io/gnome-addon/apt
 - **GitHub Releases**: https://github.com/yundo-main/gnome-addon/releases
 - **최신 `.deb` 직접 다운로드**: https://github.com/yundo-main/gnome-addon/releases/latest/download/gnome-addon_0.1.3_all.deb
 
@@ -15,8 +17,8 @@
 | 패키지명 | `gnome-addon` |
 | 현재 버전 | `0.1.3` |
 | 대상 OS | Ubuntu 26.04 LTS (Ubuntu 24.04 호환) |
-| 아키텍처 | `all` (순수 Python 3 + GTK 3, CPU 무관) |
-| 패키지 크기 | 약 55 KB |
+| 아키텍처 | `all` (순수 Python 3 + GTK 3, CPU 무관 · APT `all / amd64 / arm64` 지원) |
+| 패키지 크기 | 약 71 KB |
 | 필수 의존성 | `python3 (>= 3.10)`, `python3-gi`, `gir1.2-gtk-3.0`, `python3-cairo`, `pkexec \| polkitd`, `curl` |
 | 권장 패키지 | `rclone`, `fuse3`, `flatpak`, `gnome-remote-desktop`, `upower` |
 | 라이선스 | MIT License |
@@ -25,13 +27,21 @@
 
 ## 2. 다운로드 및 설치 방법
 
-### 방법 A: 릴리스 `.deb` 다운로드 후 설치 (추천)
+### 방법 A: 1줄 APT 자동 설치 및 자동 업데이트 등록 (가장 추천)
+
+GPG 공개키 등록, APT 저장소 추가, 패키지 설치를 한 번에 처리합니다. 설치 후에는 **Ubuntu 소프트웨어 업데이터** 및 `sudo apt upgrade`로 자동 업데이트됩니다.
+
+```bash
+curl -fsSL https://yundo-main.github.io/gnome-addon/install.sh | sudo bash
+```
+
+### 방법 B: 릴리스 `.deb` 다운로드 후 설치
 
 ```bash
 sudo apt install -y ~/Downloads/gnome-addon_0.1.3_all.deb
 ```
 
-### 방법 B: GitHub 소스에서 직접 빌드
+### 방법 C: GitHub 소스에서 직접 빌드
 
 ```bash
 git clone https://github.com/yundo-main/gnome-addon.git
@@ -44,6 +54,8 @@ sudo apt install -y ./dist/gnome-addon_0.1.3_all.deb
 
 ```bash
 sudo apt remove gnome-addon
+# APT 저장소까지 제거하려면:
+sudo rm -f /etc/apt/sources.list.d/gnome-addon.list /usr/share/keyrings/gnome-addon-archive-keyring.gpg
 ```
 
 ---

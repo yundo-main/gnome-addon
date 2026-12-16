@@ -42,14 +42,22 @@ Linux Mint용 [시나몬 애드온(`cinammon-addon`)](https://github.com/yundo-m
 
 ## 설치 및 실행 방법
 
-### 1) `.deb` 패키지 빌드 및 설치 (추천)
+### 1) 1줄 APT 자동 설치 및 자동 업데이트 등록 (가장 추천)
+
+GPG 서명된 공식 APT 저장소를 등록해 설치합니다. 이후 **Ubuntu 소프트웨어 업데이터**와 `sudo apt upgrade`로 자동 업데이트됩니다.
+
+```bash
+curl -fsSL https://yundo-main.github.io/gnome-addon/install.sh | sudo bash
+```
+
+### 2) `.deb` 패키지 빌드 및 설치
 
 ```bash
 ./scripts/build-deb.sh
 sudo apt install -y ./dist/gnome-addon_0.1.3_all.deb
 ```
 
-### 2) 스크립트로 직접 설치
+### 3) 스크립트로 직접 설치
 
 ```bash
 # 개발용 심볼릭 링크 설치

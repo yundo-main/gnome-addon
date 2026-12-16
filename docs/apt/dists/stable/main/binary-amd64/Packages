@@ -1,0 +1,23 @@
+Package: gnome-addon
+Version: 0.1.3
+Architecture: all
+Maintainer: yundo-main <yundo-main@users.noreply.github.com>
+Installed-Size: 496
+Depends: python3 (>= 3.10), python3-gi, gir1.2-gtk-3.0, python3-cairo, pkexec | polkitd, curl
+Recommends: rclone, fuse3, flatpak, gnome-remote-desktop, upower
+Filename: pool/main/gnome-addon_0.1.3_all.deb
+Size: 72842
+MD5sum: 66cdb2a18996679333f4810d901e6807
+SHA1: 0c2c18b0c5462067333ce735ffd9d0b4aacd3de8
+SHA256: a161c632bfc76a3d748ef5cd9210ab9dfd746c63b3266f627b908b9086a1ea16
+Section: utils
+Priority: optional
+Description: Ubuntu 26.04 GNOME Utility Suite (Standalone GTK3 App)
+ A unified standalone GTK3 utility suite targeting Ubuntu 26.04 LTS GNOME
+ (Wayland, backward-compatible with 24.04) providing 13 tools: Hangul input
+ & key repeat optimization, Windows-style GNOME shortcuts, Chrome/Whale
+ installer, separated Antigravity App & Antigravity IDE installers, Google Drive rclone mount,
+ GNOME RDP & Chrome Remote Desktop + GDM3 auto-login/lock, task manager,
+ memory optimizer & ZRAM, CPU/RAM/Battery monitor widget, Korean/dev font
+ manager, desktop icon creator & launcher diagnostics, and safe APT/Snap/Flatpak uninstaller.
+
