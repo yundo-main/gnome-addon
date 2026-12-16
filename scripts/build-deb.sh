@@ -40,6 +40,7 @@ cp -a "${PROJECT_ROOT}/README.md" "${APP_DIR}/"
 cp -a "${PROJECT_ROOT}/gnome_addon" "${APP_DIR}/"
 cp -a "${PROJECT_ROOT}/scripts" "${APP_DIR}/"
 cp -a "${PROJECT_ROOT}/assets" "${APP_DIR}/"
+cp -a "${PROJECT_ROOT}/docs" "${APP_DIR}/"
 
 find "${APP_DIR}" -type d -name "__pycache__" -exec rm -rf {} +
 find "${APP_DIR}" -type f -name "*.py[co]" -delete

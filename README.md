@@ -8,6 +8,13 @@
   Ubuntu 26.04 LTS / GNOME (Wayland 네이티브, 24.04 호환)용 독립 실행 GTK3 유틸리티 앱 (<code>v0.1.2</code>)
 </p>
 
+<p align="center">
+  <a href="https://yundo-main.github.io/gnome-addon/"><b>🌐 다운로드 및 소개 페이지</b></a> ·
+  <a href="docs/package-guide.md">📦 패키지 가이드</a> ·
+  <a href="https://github.com/yundo-main/gnome-addon/releases">⬇ 최신 릴리스 (.deb)</a> ·
+  <a href="https://yundo-main.github.io/cinammon-addon/">🌿 시나몬 애드온 (Mint용)</a>
+</p>
+
 ---
 
 Linux Mint용 [시나몬 애드온(`cinammon-addon`)](https://github.com/yundo-main/cinammon-addon)과 분리하여 **Ubuntu 26.04 LTS (GNOME · Wayland 전용)** 환경에 네이티브하게 설계된 독립 프로젝트입니다 (`ptyxis` 터미널, `pkexec | polkitd`, `libxtst6` 자동 분기, Xorg 세션 존재 여부 안전 가드 지원).  

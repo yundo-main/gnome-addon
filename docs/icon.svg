@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f26b3a"/>
+      <stop offset="55%" stop-color="#d9481f"/>
+      <stop offset="100%" stop-color="#8b2252"/>
+    </linearGradient>
+    <linearGradient id="shineGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.26"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.0"/>
+    </linearGradient>
+    <linearGradient id="badgeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4ea8ff"/>
+      <stop offset="100%" stop-color="#2268d6"/>
+    </linearGradient>
+    <filter id="dropShadow" x="-12%" y="-12%" width="124%" height="128%">
+      <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#2a0a16" flood-opacity="0.34"/>
+    </filter>
+  </defs>
+
+  <!-- Ubuntu/GNOME warm squircle base -->
+  <rect x="8" y="8" width="112" height="112" rx="28" ry="28" fill="url(#bgGrad)"/>
+  <rect x="8" y="8" width="112" height="56" rx="28" ry="28" fill="url(#shineGrad)"/>
+  <rect x="9.5" y="9.5" width="109" height="109" rx="26.5" ry="26.5" fill="none" stroke="#ffffff" stroke-opacity="0.24" stroke-width="2"/>
+
+  <!-- Puzzle add-on piece (white) -->
+  <path filter="url(#dropShadow)" fill="#ffffff" d="
+    M 36 44
+    H 52
+    C 52 36.5 57.5 31 64 31
+    C 70.5 31 76 36.5 76 44
+    H 86
+    C 90.4 44 94 47.6 94 52
+    V 63
+    C 101.2 63 106 68.2 106 74.5
+    C 106 80.8 101.2 86 94 86
+    V 94
+    C 94 98.4 90.4 102 86 102
+    H 42
+    C 37.6 102 34 98.4 34 94
+    V 83
+    C 41.2 83 45.5 78.5 45.5 73
+    C 45.5 67.5 41.2 63 34 63
+    V 52
+    C 34 47.6 37.6 44 42 44
+    Z
+  "/>
+
+  <!-- Inner Ubuntu-GNOME ring cutout -->
+  <circle cx="66" cy="73" r="12" fill="#c93c28"/>
+  <circle cx="66" cy="73" r="6" fill="#ffffff"/>
+
+  <!-- Top-right GNOME blue '+' badge -->
+  <g filter="url(#dropShadow)">
+    <circle cx="98" cy="30" r="17" fill="url(#badgeGrad)"/>
+    <circle cx="98" cy="30" r="16" fill="none" stroke="#ffffff" stroke-opacity="0.45" stroke-width="1.5"/>
+    <rect x="95.5" y="21" width="5" height="18" rx="2.5" fill="#ffffff"/>
+    <rect x="89" y="27.5" width="18" height="5" rx="2.5" fill="#ffffff"/>
+  </g>
+</svg>

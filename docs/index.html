@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>우분투 그놈 애드온 (gnome-addon) — Ubuntu 26.04 LTS 통합 유틸리티</title>
+  <meta name="description" content="Ubuntu 26.04 LTS / GNOME (Wayland 네이티브) 독립 실행 GTK3 유틸리티 앱 — .deb 패키지 설명 및 다운로드" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <style>
+    :root {
+      --bg: #120e14;
+      --bg-card: #1d1621;
+      --border: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(242, 107, 58, 0.42);
+      --text: #f5f1f7;
+      --muted: #b5a6bd;
+      --accent: #f26b3a;
+      --accent-bright: #ff885b;
+      --accent-dim: rgba(242, 107, 58, 0.16);
+      --blue: #58a6ff;
+      --radius: 14px;
+      --mono: "D2Coding", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --sans: "Pretendard", "Noto Sans CJK KR", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      color: var(--text);
+      background:
+        radial-gradient(900px 480px at 50% -120px, rgba(242, 107, 58, 0.22), transparent 70%),
+        radial-gradient(620px 360px at 88% 12%, rgba(78, 168, 255, 0.11), transparent 70%),
+        var(--bg);
+      line-height: 1.65;
+    }
+
+    a { color: var(--accent-bright); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 22px; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(14px);
+      background: rgba(18, 14, 20, 0.82);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 62px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--text);
+    }
+
+    .brand img { width: 30px; height: 30px; border-radius: 7px; }
+
+    .nav-links { display: flex; align-items: center; gap: 18px; font-size: 0.92rem; }
+    .nav-links a { color: var(--muted); }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
+
+    .hero { padding: 68px 0 48px; text-align: center; }
+
+    .hero-icon {
+      width: 88px;
+      height: 88px;
+      margin-bottom: 18px;
+      filter: drop-shadow(0 12px 26px rgba(242, 107, 58, 0.34));
+    }
+
+    .badges {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      background: var(--accent-dim);
+      color: var(--accent-bright);
+      border: 1px solid var(--border-strong);
+    }
+
+    .badge.neutral {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--muted);
+      border-color: var(--border);
+    }
+
+    h1 {
+      margin: 0 0 12px;
+      font-size: clamp(2rem, 4.5vw, 3rem);
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .hero p.lead {
+      max-width: 700px;
+      margin: 0 auto 28px;
+      color: var(--muted);
+      font-size: 1.07rem;
+    }
+
+    .cta-row {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 22px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.96rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.14s ease;
+    }
+
+    .btn:hover { text-decoration: none; transform: translateY(-1px); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #f26b3a, #c93c28);
+      color: #ffffff;
+      box-shadow: 0 10px 26px rgba(242, 107, 58, 0.30);
+    }
+
+    .btn-primary:hover { box-shadow: 0 14px 32px rgba(242, 107, 58, 0.42); }
+
+    .btn-secondary {
+      background: var(--bg-card);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover { border-color: rgba(255, 255, 255, 0.24); background: #261d2c; }
+
+    .meta-strip {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 18px;
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+
+    section { padding: 40px 0; }
+    .section-title { font-size: 1.55rem; margin: 0 0 8px; letter-spacing: -0.015em; }
+    .section-sub { margin: 0 0 24px; color: var(--muted); font-size: 0.96rem; }
+
+    .split-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+
+    .card h3 { margin: 0 0 10px; font-size: 1.08rem; }
+    .card p { margin: 0 0 12px; color: var(--muted); font-size: 0.93rem; }
+
+    .spec-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    .spec-table tr { border-bottom: 1px solid var(--border); }
+    .spec-table tr:last-child { border-bottom: none; }
+    .spec-table th {
+      text-align: left;
+      padding: 9px 10px 9px 0;
+      color: var(--muted);
+      font-weight: 500;
+      width: 36%;
+      white-space: nowrap;
+    }
+    .spec-table td {
+      padding: 9px 0;
+      color: var(--text);
+      font-family: var(--mono);
+      font-size: 0.86rem;
+      word-break: break-word;
+    }
+
+    .code-wrap {
+      position: relative;
+      background: #0d0a10;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin: 10px 0 0;
+      overflow: hidden;
+    }
+
+    pre {
+      margin: 0;
+      padding: 14px 68px 14px 14px;
+      overflow-x: auto;
+      font-family: var(--mono);
+      font-size: 0.85rem;
+      line-height: 1.55;
+      color: #ffd9c7;
+    }
+
+    .copy-btn {
+      position: absolute;
+      top: 9px;
+      right: 9px;
+      padding: 5px 10px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .copy-btn:hover { color: var(--text); border-color: var(--border-strong); }
+    .copy-btn.copied { color: var(--accent-bright); border-color: var(--accent); }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(295px, 1fr));
+      gap: 14px;
+    }
+
+    .feat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .feat-card:hover { border-color: var(--border-strong); transform: translateY(-2px); }
+
+    .feat-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .feat-num {
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      color: var(--accent-bright);
+      background: var(--accent-dim);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    .feat-card h4 { margin: 0; font-size: 1.02rem; }
+    .feat-card ul { margin: 8px 0 0; padding-left: 18px; color: var(--muted); font-size: 0.88rem; }
+    .feat-card li { margin-bottom: 4px; }
+
+    .changelog {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 10px;
+    }
+
+    .changelog li {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      padding: 12px 16px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.92rem;
+    }
+
+    .ver-tag {
+      font-family: var(--mono);
+      font-weight: 700;
+      font-size: 0.82rem;
+      color: var(--accent-bright);
+      background: var(--accent-dim);
+      padding: 2px 9px;
+      border-radius: 6px;
+      flex-shrink: 0;
+    }
+
+    footer {
+      margin-top: 36px;
+      padding: 28px 0 42px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.88rem;
+      text-align: center;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 18px;
+      margin-bottom: 10px;
+    }
+
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .hero { padding: 48px 0 32px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-inner">
+      <a class="brand" href="#">
+        <img src="./icon.svg" alt="우분투 그놈 애드온" />
+        <span>우분투 그놈 애드온</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#download">다운로드</a>
+        <a href="#package">패키지 정보</a>
+        <a href="#features">12개 기능</a>
+        <a href="#changelog">변경 이력</a>
+        <a href="https://github.com/yundo-main/gnome-addon" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <img class="hero-icon" src="./icon.svg" alt="우분투 그놈 애드온 아이콘" />
+      <div class="badges">
+        <span class="badge">최신 버전 v0.1.2</span>
+        <span class="badge neutral">Ubuntu 26.04 LTS (GNOME · Wayland)</span>
+        <span class="badge neutral">Ubuntu 24.04 호환</span>
+        <span class="badge neutral">Architecture: all (.deb)</span>
+      </div>
+      <h1>우분투 그놈 애드온</h1>
+      <p class="lead">
+        <strong>Ubuntu 26.04 LTS (GNOME · Wayland 네이티브)</strong> 환경에 맞춰 설계된 12가지 한국어·개발자 유틸리티.<br />
+        한영키·단축키·Google Drive·GNOME RDP/Chrome 원격·배터리/CPU 모니터·메모리·APT/Snap 삭제를 한 앱에서 관리합니다.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://github.com/yundo-main/gnome-addon/releases/latest/download/gnome-addon_0.1.2_all.deb">
+          ⬇ .deb 패키지 다운로드 (v0.1.2)
+        </a>
+        <a class="btn btn-secondary" href="https://github.com/yundo-main/gnome-addon/releases" target="_blank" rel="noopener">
+          릴리스 목록 보기
+        </a>
+        <a class="btn btn-secondary" href="https://github.com/yundo-main/gnome-addon" target="_blank" rel="noopener">
+          GitHub 저장소
+        </a>
+      </div>
+      <div class="meta-strip">
+        <span>📦 패키지명: <code>gnome-addon</code></span>
+        <span>⚖️ 순수 Python3 + GTK3 (~55 KB, xapp 의존 없음)</span>
+        <span>🔐 allowlist 기반 <code>pkexec</code> 권한 상승</span>
+      </div>
+    </section>
+
+    <section id="download">
+      <h2 class="section-title">다운로드 및 설치 방법</h2>
+      <p class="section-sub">Ubuntu 26.04 LTS에서 바로 설치 가능한 표준 <code>.deb</code> 패키지를 제공합니다.</p>
+
+      <div class="split-grid">
+        <div class="card">
+          <h3>1. <code>.deb</code> 파일로 바로 설치 (추천)</h3>
+          <p><code>gnome-addon_0.1.2_all.deb</code>를 내려받은 뒤 터미널(또는 소프트웨어 설치)에서 실행하세요.</p>
+          <div class="code-wrap">
+            <button class="copy-btn" data-copy="sudo apt install -y ./gnome-addon_0.1.2_all.deb">복사</button>
+            <pre>sudo apt install -y ./gnome-addon_0.1.2_all.deb</pre>
+          </div>
+          <p style="margin-top:12px;">설치 후 앱 메뉴에서 <strong>우분투 그놈 애드온</strong>을 열거나 아래 명령으로 실행합니다.</p>
+          <div class="code-wrap">
+            <button class="copy-btn" data-copy="gnome-addon">복사</button>
+            <pre>gnome-addon</pre>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>2. 소스에서 직접 빌드 &amp; 설치</h3>
+          <p>GitHub 최신 코드를 클론해 로컬에서 <code>.deb</code>를 직접 빌드할 수 있습니다.</p>
+          <div class="code-wrap">
+            <button class="copy-btn" data-copy="git clone https://github.com/yundo-main/gnome-addon.git
+cd gnome-addon
+./scripts/build-deb.sh
+sudo apt install -y ./dist/gnome-addon_0.1.2_all.deb">복사</button>
+            <pre>git clone https://github.com/yundo-main/gnome-addon.git
+cd gnome-addon
+./scripts/build-deb.sh
+sudo apt install -y ./dist/gnome-addon_0.1.2_all.deb</pre>
+          </div>
+          <p style="margin-top:12px;">패키지 제거: <code>sudo apt remove gnome-addon</code></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="package">
+      <h2 class="section-title">패키지 상세 정보</h2>
+      <p class="section-sub">Ubuntu 26.04 LTS(GNOME 49/50 · Wayland · <code>ptyxis</code>) 대응 사양 및 설치 경로입니다.</p>
+
+      <div class="split-grid">
+        <div class="card">
+          <h3>📦 패키지 메타데이터</h3>
+          <table class="spec-table">
+            <tr><th>패키지명</th><td>gnome-addon</td></tr>
+            <tr><th>버전</th><td>0.1.2</td></tr>
+            <tr><th>대상 OS</th><td>Ubuntu 26.04 LTS (24.04 호환)</td></tr>
+            <tr><th>아키텍처</th><td>all (CPU 무관)</td></tr>
+            <tr><th>필수 의존성</th><td>python3 (&gt;= 3.10), python3-gi, gir1.2-gtk-3.0, python3-cairo, pkexec | polkitd, curl</td></tr>
+            <tr><th>권장 패키지</th><td>rclone, fuse3, flatpak, gnome-remote-desktop, upower</td></tr>
+          </table>
+        </div>
+
+        <div class="card">
+          <h3>📂 설치 경로 및 보안 구조</h3>
+          <table class="spec-table">
+            <tr><th>실행 명령</th><td>/usr/bin/gnome-addon</td></tr>
+            <tr><th>애플리케이션</th><td>/usr/share/gnome-addon/</td></tr>
+            <tr><th>앱 메뉴 등록</th><td>/usr/share/applications/gnome-addon.desktop</td></tr>
+            <tr><th>아이콘</th><td>/usr/share/icons/hicolor/scalable/apps/gnome-addon.svg</td></tr>
+            <tr><th>사용자 설정</th><td>~/.config/gnome-addon/</td></tr>
+            <tr><th>권한 상승</th><td>허용 목록(allowlist) 전용 privileged-helper.sh + pkexec</td></tr>
+          </table>
+          <p style="margin-top:12px;">
+            자세한 내용은
+            <a href="https://github.com/yundo-main/gnome-addon/blob/main/docs/package-guide.md" target="_blank" rel="noopener">패키지 상세 가이드</a>를 참고하세요.
+            Linux Mint(Cinnamon)용 버전은 <a href="https://yundo-main.github.io/cinammon-addon/" target="_blank" rel="noopener">시나몬 애드온</a>을 이용하세요.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="features">
+      <h2 class="section-title">포함된 12가지 기능</h2>
+      <p class="section-sub">Ubuntu GNOME(Wayland &amp; X11) 환경에 맞춰 설계된 독립 유틸리티 모듈입니다.</p>
+
+      <div class="features-grid">
+        <div class="feat-card">
+          <div class="feat-head"><h4>한영키 최적화</h4><span class="feat-num">01</span></div>
+          <ul>
+            <li>GNOME <code>org.gnome.desktop.input-sources</code> 오른쪽 Alt/Ctrl 매핑</li>
+            <li><code>IBus Hangul</code> / <code>fcitx5</code> 설치 · <code>im-config</code> 자동 전환 · 지연 제거</li>
+            <li>키 길게 누르기 반복 지연·속도(ms) 조절</li>
+          </ul>
+        </div>
+
+        <div class="feat-card">
+          <div class="feat-head"><h4>단축키 관리</h4><span class="feat-num">02</span></div>
+          <ul>
+            <li>Windows 호환 프리셋 (<code>Win+Shift+S</code>, <code>Win+E</code>, <code>Win+L</code>, <code>Win+R</code>)</li>
+            <li>GNOME 시스템 단축키 및 사용자 앱 전역 단축키 캡처 편집</li>
+          </ul>
+        </div>
+
+        <div class="feat-card">
+          <div class="feat-head"><h4>브라우저</h4><span class="feat-num">03</span></div>
+          <ul>
+            <li>Google Chrome · Naver Whale 설치 및 APT 최신 버전 조회</li>
+            <li>공식 APT 저장소 자동 등록, 원클릭 업데이트 · 제거</li>
+          </ul>
+        </div>
+
+        <div class="feat-card">
+          <div class="feat-head"><h4>Antigravity IDE</h4><span class="feat-num">04</span></div>
+          <ul>
+            <li>로컬 <code>.deb</code>, <code>.tar.*</code>, <code>.zip</code>, <code>.AppImage</code>, 폴더 설치</li>
+            <li>GNOME 앱 메뉴 바로가기 자동 등록 및 빠른 실행</li>
+          </ul>
+        </div>
+
+        <div class="feat-card">
+          <div class="feat-head"><h4>Google Drive</h4><span class="feat-num">05</span></div>
+          <ul>
+            <li><code>rclone</code> + <code>systemd --user</code> 기반 <code>~/GoogleDrive</code> 자동 마운트</li>
+            <li>Nautilus(파일 탐색기) 사이드바 북마크 자동 연동</li>
+          </ul>
+        </div>
+
+        <div class="feat-card">
+          <div class="feat-head"><h4>원격 데스크톱</h4><span class="feat-num">06</span></div>
+          <ul>
+            <li><strong>GNOME 내장 RDP(3389)</strong> Wayland 현재 화면 실시간 공유</li>
+            <li><strong>Chrome Remote Desktop</strong> 26.04 네이티브 설치 · 방식 1(가상 :20) / 방식 2(Xorg :0) 분기</li>
+            <li>GDM3 부팅 자동 로그인 + <code>loginctl lock-session</code> 자동 잠금</li>
+          </ul>
+        </div>
+
+        <div class="feat-card">
+          <div class="feat-head"><h4>작업관리자</h4><span class="feat-num">07</span></div>
+          <ul>
+            <li><code>Ctrl+Shift+Esc</code> GNOME 전역 단축키 원클릭 등록</li>
+            <li>시스템 감시 · Mission Center(Flatpak) · <code>btop</code> · <code>htop</code> (<code>ptyxis</code> 지원)</li>
+          </ul>
+        </div>
+
+        <div class="feat-card">
+          <div class="feat-head"><h4>메모리 최적화</h4><span class="feat-num">08</span></div>
+          <ul>
+            <li>RAM · 캐시 · 스왑 · ZRAM 현황 및 TOP 8 프로세스 표시</li>
+            <li>원클릭 캐시 정리, 안전 스왑 회수, 커널 튜닝, ZRAM(<code>zstd</code>)</li>
+          </ul>
+        </div>
+
+        <div class="feat-card">
+          <div class="feat-head"><h4>시스템 모니터</h4><span class="feat-num">09</span></div>
+          <ul>
+            <li>CPU · 메모리 미니 그래프, 온도, 디스크, <strong>배터리 잔량·남은 시간</strong></li>
+            <li><code>upower</code> 폴백, Wayland 드래그 이동(<code>begin_move_drag</code>) 지원</li>
+          </ul>
+        </div>
+
+        <div class="feat-card">
+          <div class="feat-head"><h4>폰트 관리</h4><span class="feat-num">10</span></div>
+          <ul>
+            <li>Pretendard · D2Coding(GitHub 최신) · 나눔 · 본고딕 · JetBrains Mono</li>
+            <li><code>org.gnome.desktop.interface</code> 폰트 프리셋 적용 및 로컬 폰트 설치</li>
+          </ul>
+        </div>
+
+        <div class="feat-card">
+          <div class="feat-head"><h4>바탕화면 아이콘</h4><span class="feat-num">11</span></div>
+          <ul>
+            <li>주요 앱 및 사용자 명령·URL·폴더 바로가기 생성</li>
+            <li>Ubuntu DING 신뢰 속성(<code>metadata::trusted</code>) 및 실행 권한 자동 부여</li>
+          </ul>
+        </div>
+
+        <div class="feat-card">
+          <div class="feat-head"><h4>프로그램 삭제</h4><span class="feat-num">12</span></div>
+          <ul>
+            <li><strong>APT(<code>.deb</code>) · Snap · Flatpak · 로컬 앱</strong> 통합 검색·삭제</li>
+            <li><code>ubuntu-desktop</code>, <code>gnome-shell</code>, <code>core24</code> 등 핵심 패키지 보호</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="changelog">
+      <h2 class="section-title">변경 이력</h2>
+      <p class="section-sub">우분투 그놈 애드온 릴리스 내역입니다.</p>
+      <ul class="changelog">
+        <li><span class="ver-tag">v0.1.2</span><span><strong>Ubuntu 26.04 LTS 최적화</strong>: Wayland 전용 Xorg 안전 가드, <code>libxtst6</code> 자동 분기 네이티브 CRD 설치, <code>ptyxis</code> 기본 터미널 및 <code>polkitd</code> 반영, 다운로드 페이지 추가</span></li>
+        <li><span class="ver-tag">v0.1.1</span><span>원격 데스크톱 탭에 Chrome Remote Desktop 방식 1(가상 `:20`) / 방식 2(현재 화면 `:0` + GDM3 Xorg 전환) 선택 기능 추가</span></li>
+        <li><span class="ver-tag">v0.1.0</span><span>Ubuntu GNOME 전용 순수 GTK 3 독립 앱 최초 릴리스 (12개 기능, APT/Snap/Flatpak 삭제, GNOME RDP + GDM3 자동 로그인/잠금)</span></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-links">
+        <a href="https://github.com/yundo-main/gnome-addon" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/yundo-main/gnome-addon/releases" target="_blank" rel="noopener">Releases</a>
+        <a href="https://github.com/yundo-main/gnome-addon/blob/main/docs/package-guide.md" target="_blank" rel="noopener">패키지 가이드</a>
+        <a href="https://yundo-main.github.io/cinammon-addon/" target="_blank" rel="noopener">시나몬 애드온 (Mint용)</a>
+      </div>
+      <div>우분투 그놈 애드온 (<code>gnome-addon</code>) · MIT License · Ubuntu 26.04 LTS / GNOME</div>
+    </div>
+  </footer>
+
+  <script>
+    document.querySelectorAll('.copy-btn').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const text = btn.getAttribute('data-copy') || '';
+        try {
+          await navigator.clipboard.writeText(text);
+          const orig = btn.textContent;
+          btn.textContent = '복사됨';
+          btn.classList.add('copied');
+          setTimeout(() => {
+            btn.textContent = orig;
+            btn.classList.remove('copied');
+          }, 1500);
+        } catch (_e) {
+          btn.textContent = '선택 복사';
+        }
+      });
+    });
+  </script>
+</body>
+</html>
