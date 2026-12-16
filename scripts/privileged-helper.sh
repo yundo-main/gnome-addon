@@ -298,6 +298,219 @@ PYEOF
         echo "[완료] GDM3 자동 로그인 ${MODE} (${TARGET_USER}) 완료: ${GDM_CONF}"
         ;;
 
+    set-gdm-wayland)
+        MODE="${1:-}"
+        if [[ "$MODE" != "enable" && "$MODE" != "disable" ]]; then
+            echo "[오류] 지원하지 않는 모드입니다 (enable|disable): ${MODE}" >&2
+            exit 1
+        fi
+        GDM_CONF="/etc/gdm3/custom.conf"
+        if [[ ! -d /etc/gdm3 ]]; then
+            echo "[오류] /etc/gdm3 디렉터리를 찾을 수 없습니다." >&2
+            exit 1
+        fi
+        if [[ -f "$GDM_CONF" && ! -f "${GDM_CONF}.gnome-addon.bak" ]]; then
+            cp "$GDM_CONF" "${GDM_CONF}.gnome-addon.bak"
+        fi
+        python3 - "$GDM_CONF" "$MODE" <<'PYEOF'
+import sys
+from pathlib import Path
+
+conf = Path(sys.argv[1])
+mode = sys.argv[2]  # "disable" -> WaylandEnable=false (use Xorg), "enable" -> remove override (default Wayland)
+lines = conf.read_text(encoding="utf-8", errors="ignore").splitlines() if conf.is_file() else ["[daemon]"]
+
+out = []
+in_daemon = False
+saw_daemon = False
+wrote = False
+
+def emit_wayland():
+    if mode == "disable":
+        out.append("WaylandEnable=false")
+
+for line in lines:
+    stripped = line.strip()
+    if stripped.startswith("[") and stripped.endswith("]"):
+        if in_daemon and not wrote:
+            emit_wayland()
+            wrote = True
+        in_daemon = stripped.lower() == "[daemon]"
+        if in_daemon:
+            saw_daemon = True
+        out.append(line)
+        continue
+    if in_daemon and (stripped.startswith("WaylandEnable=") or stripped.startswith("WaylandEnable ")):
+        continue
+    out.append(line)
+
+if in_daemon and not wrote:
+    emit_wayland()
+elif not saw_daemon and mode == "disable":
+    out.extend(["", "[daemon]", "WaylandEnable=false"])
+
+conf.write_text("\n".join(out) + "\n", encoding="utf-8")
+PYEOF
+        if [[ "$MODE" == "disable" ]]; then
+            echo "[완료] GDM3 기본 세션을 Xorg(WaylandEnable=false)로 전환했습니다. 재부팅/재로그인 후 적용됩니다."
+        else
+            echo "[완료] GDM3 기본 세션을 Wayland로 복원했습니다. 재부팅/재로그인 후 적용됩니다."
+        fi
+        ;;
+
+    install-crd)
+        TARGET_USER="${1:-}"
+        if [[ ! "$TARGET_USER" =~ ^[a-z_][a-z0-9_-]*$ ]] || ! id -u "$TARGET_USER" >/dev/null 2>&1; then
+            echo "[오류] 올바르지 않은 사용자 이름입니다: ${TARGET_USER}" >&2
+            exit 1
+        fi
+        WORK_DIR="$(mktemp -d /tmp/gnome-crd-XXXXXX)"
+        trap 'rm -rf "$WORK_DIR"' EXIT
+        ORIG_DEB="${WORK_DIR}/crd_orig.deb"
+        REPACK_DIR="${WORK_DIR}/repack"
+        OUT_DEB="${WORK_DIR}/crd_ubuntu24.deb"
+        echo "[진행] Chrome Remote Desktop 공식 .deb 다운로드 중..."
+        curl -fL --retry 2 -o "$ORIG_DEB" "https://dl.google.com/linux/direct/chrome-remote-desktop_current_amd64.deb"
+        dpkg-deb -R "$ORIG_DEB" "$REPACK_DIR"
+        sed -i 's/libxtst6 (>= 2:1\.2\.5)/libxtst6 (>= 2:1.2.3)/g' "${REPACK_DIR}/DEBIAN/control"
+        dpkg-deb -b "$REPACK_DIR" "$OUT_DEB"
+        apt-get update
+        apt-get install -y "$OUT_DEB"
+        apt-mark hold chrome-remote-desktop
+        usermod -aG chrome-remote-desktop "$TARGET_USER" || true
+        if [[ -f /etc/X11/Xwrapper.config ]]; then
+            sed -i 's/^allowed_users=.*/allowed_users=anybody/' /etc/X11/Xwrapper.config
+        fi
+        echo "[완료] Chrome Remote Desktop Ubuntu 24.04 호환 설치 완료"
+        ;;
+
+    remove-crd)
+        TARGET_USER="${1:-}"
+        if [[ -n "$TARGET_USER" && "$TARGET_USER" =~ ^[a-z_][a-z0-9_-]*$ ]]; then
+            systemctl disable --now "chrome-remote-desktop@${TARGET_USER}.service" 2>/dev/null || true
+        fi
+        rm -f /etc/systemd/system/chrome-remote-desktop@.service.d/display0-restart.conf
+        systemctl daemon-reload || true
+        apt-mark unhold chrome-remote-desktop 2>/dev/null || true
+        apt-get purge -y chrome-remote-desktop
+        apt-get autoremove -y
+        echo "[완료] Chrome Remote Desktop 제거 완료"
+        ;;
+
+    patch-crd-display0)
+        TARGET_USER="${1:-}"
+        if [[ ! "$TARGET_USER" =~ ^[a-z_][a-z0-9_-]*$ ]] || ! id -u "$TARGET_USER" >/dev/null 2>&1; then
+            echo "[오류] 올바르지 않은 사용자 이름입니다: ${TARGET_USER}" >&2
+            exit 1
+        fi
+        SHARED_LIB="/opt/google/chrome-remote-desktop/shared_lib.py"
+        if [[ ! -f "$SHARED_LIB" ]]; then
+            echo "[오류] shared_lib.py를 찾을 수 없습니다. 먼저 Chrome Remote Desktop을 설치해 주세요." >&2
+            exit 1
+        fi
+        if [[ ! -f "${SHARED_LIB}.orig" ]]; then
+            cp "$SHARED_LIB" "${SHARED_LIB}.orig"
+        fi
+        python3 - "$SHARED_LIB" <<'PYEOF'
+import sys
+from pathlib import Path
+
+p = Path(sys.argv[1])
+text = p.read_text(encoding="utf-8")
+marker = 'Attaching Chrome Remote Desktop directly to existing display :0.'
+if marker in text:
+    print("[안내] 이미 현재 화면(:0) 실시간 공유 패치가 적용되어 있습니다.")
+    sys.exit(0)
+
+old = (
+    '  def launch_session(self, *args, **kwargs):\n'
+    '    logging.info("Launching X server and X session.")\n'
+    '    super(XDesktop, self).launch_session(*args, **kwargs)'
+)
+new = (
+    '  def launch_session(self, server_args, backoff_time):\n'
+    '    if os.path.exists(X_SOCKET_FILE_TEMPLATE % 0):\n'
+    '      logging.info("Attaching Chrome Remote Desktop directly to existing display :0.")\n'
+    '      self._setup_gnubby()\n'
+    '      self.child_env["DISPLAY"] = ":0"\n'
+    '      self.child_env["XAUTHORITY"] = os.path.expanduser("~/.Xauthority")\n'
+    '      self._wait_for_x()\n'
+    '      self.server_proc = subprocess.Popen(["sleep", "infinity"], env=self.child_env)\n'
+    '      self.session_proc = None\n'
+    '      self.server_inhibitor.record_started(MINIMUM_PROCESS_LIFETIME, backoff_time)\n'
+    '      return\n'
+    '    logging.info("Launching X server and X session.")\n'
+    '    super(XDesktop, self).launch_session(server_args, backoff_time)'
+)
+if old not in text:
+    print("[오류] shared_lib.py에서 패치 대상 함수를 찾지 못했습니다.", file=sys.stderr)
+    sys.exit(1)
+p.write_text(text.replace(old, new, 1), encoding="utf-8")
+print("[완료] 현재 화면(:0) 실시간 공유 패치를 적용했습니다.")
+PYEOF
+        if [[ -f /etc/X11/Xwrapper.config ]]; then
+            sed -i 's/^allowed_users=.*/allowed_users=anybody/' /etc/X11/Xwrapper.config
+        fi
+        mkdir -p /etc/systemd/system/chrome-remote-desktop@.service.d
+        cat <<'EOF' > /etc/systemd/system/chrome-remote-desktop@.service.d/display0-restart.conf
+[Unit]
+StartLimitIntervalSec=0
+
+[Service]
+Restart=on-failure
+RestartSec=10
+ExecStartPost=-/bin/sh -c 'sleep 4 && DISPLAY=:0 XAUTHORITY=/home/%i/.Xauthority xset r on'
+EOF
+        systemctl daemon-reload
+        if systemctl is-active --quiet "chrome-remote-desktop@${TARGET_USER}.service" \
+            || systemctl is-enabled --quiet "chrome-remote-desktop@${TARGET_USER}.service"; then
+            systemctl restart "chrome-remote-desktop@${TARGET_USER}.service"
+        fi
+        echo "[완료] 현재 화면(:0) 공유 및 부팅 후 자동 재시도 설정 완료"
+        ;;
+
+    restore-crd-virtual)
+        TARGET_USER="${1:-}"
+        if [[ ! "$TARGET_USER" =~ ^[a-z_][a-z0-9_-]*$ ]] || ! id -u "$TARGET_USER" >/dev/null 2>&1; then
+            echo "[오류] 올바르지 않은 사용자 이름입니다: ${TARGET_USER}" >&2
+            exit 1
+        fi
+        SHARED_LIB="/opt/google/chrome-remote-desktop/shared_lib.py"
+        if [[ -f "${SHARED_LIB}.orig" ]]; then
+            cp "${SHARED_LIB}.orig" "$SHARED_LIB"
+        fi
+        rm -f /etc/systemd/system/chrome-remote-desktop@.service.d/display0-restart.conf
+        systemctl daemon-reload
+        if systemctl is-active --quiet "chrome-remote-desktop@${TARGET_USER}.service" \
+            || systemctl is-enabled --quiet "chrome-remote-desktop@${TARGET_USER}.service"; then
+            systemctl restart "chrome-remote-desktop@${TARGET_USER}.service"
+        fi
+        echo "[완료] 가상 세션(:20) 모드로 복원했습니다."
+        ;;
+
+    crd-service)
+        SUB_ACT="${1:-}"
+        TARGET_USER="${2:-}"
+        if [[ ! "$TARGET_USER" =~ ^[a-z_][a-z0-9_-]*$ ]] || ! id -u "$TARGET_USER" >/dev/null 2>&1; then
+            echo "[오류] 올바르지 않은 사용자 이름입니다: ${TARGET_USER}" >&2
+            exit 1
+        fi
+        SVC="chrome-remote-desktop@${TARGET_USER}.service"
+        case "$SUB_ACT" in
+            start|restart|stop|enable|disable)
+                systemctl "$SUB_ACT" "$SVC"
+                ;;
+            enable-now)
+                systemctl enable --now "$SVC"
+                ;;
+            *)
+                echo "[오류] 지원하지 않는 서비스 동작입니다: ${SUB_ACT}" >&2
+                exit 1
+                ;;
+        esac
+        echo "[완료] ${SVC} -> ${SUB_ACT} 완료"
+        ;;
+
     *)
         echo "[오류] 지원하지 않는 작업입니다: ${ACTION}" >&2
         exit 2

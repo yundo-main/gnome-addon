@@ -83,7 +83,7 @@ class GnomeAddonWindow(Gtk.ApplicationWindow):
             ("browsers", "브라우저", build_browsers_tab),
             ("antigravity", "Antigravity IDE", build_antigravity_tab),
             ("gdrive", "Google Drive", build_gdrive_tab),
-            ("remote", "원격 데스크톱 (RDP)", build_remote_tab),
+            ("remote", "원격 데스크톱", build_remote_tab),
             ("taskmgr", "작업관리자", build_taskmgr_tab),
             ("memory", "메모리 최적화", build_memory_tab),
             ("monitor", "시스템 모니터", build_monitor_tab),

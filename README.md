@@ -5,7 +5,7 @@
 <h1 align="center">우분투 그놈 애드온 (<code>gnome-addon</code>)</h1>
 
 <p align="center">
-  Ubuntu 24.04+ / GNOME (Wayland &amp; X11)용 독립 실행 GTK3 유틸리티 앱 (<code>v0.1.0</code>)
+  Ubuntu 24.04+ / GNOME (Wayland &amp; X11)용 독립 실행 GTK3 유틸리티 앱 (<code>v0.1.1</code>)
 </p>
 
 ---
@@ -22,7 +22,7 @@ Linux Mint용 [시나몬 애드온(`cinammon-addon`)](https://github.com/yundo-m
 | 3 | **브라우저** | **Google Chrome** · **Naver Whale** 설치·업데이트·제거 및 APT 후보 버전 조회 |
 | 4 | **Antigravity IDE** | 로컬 `.deb` · `.tar.*` · `.zip` · `.AppImage` · 폴더 설치 및 앱 메뉴 바로가기 등록 |
 | 5 | **Google Drive** | `rclone` + `systemd --user` 기반 `~/GoogleDrive` 자동 마운트 및 **Nautilus(파일 탐색기)** 사이드바 북마크 연동 |
-| 6 | **원격 데스크톱 (RDP)** | Ubuntu 24.04+ GNOME 내장 RDP(`gnome-remote-desktop` / `grdctl`, 포트 3389) 제어, 접속 계정 설정, **GDM3 부팅 자동 로그인(`/etc/gdm3/custom.conf`) + 로그인 직후 자동 화면 잠금(`loginctl lock-session`)** |
+| 6 | **원격 데스크톱** | **Chrome Remote Desktop** (Ubuntu 24.04 호환 설치 · **방식 1: 가상 세션 `:20` Wayland 유지** / **방식 2: 현재 화면 `:0` Xorg 실시간 공유 + GDM3 Xorg 전환** 선택 가능) + **GNOME 내장 RDP(3389)** + **GDM3 부팅 자동 로그인/자동 잠금** |
 | 7 | **작업관리자** | `Ctrl+Shift+Esc` GNOME 단축키 연동 및 대상 선택(`시스템 감시`, `Mission Center`, `btop`, `htop`) |
 | 8 | **메모리 최적화** | RAM·캐시·스왑·ZRAM 현황 및 TOP 8 프로세스, 원클릭 캐시 정리(`drop_caches`), 안전 스왑 회수, `sysctl` 영구 튜닝, ZRAM(`zstd`) 활성화 |
 | 9 | **시스템 모니터** | 반투명 GTK3+Cairo 위젯으로 CPU·메모리 미니 그래프·온도·디스크(`/`)·**배터리 잔량 및 남은 시간(`upower` 폴백 포함)** 실시간 표시 (Wayland/X11 드래그 이동 지원) |
@@ -38,7 +38,7 @@ Linux Mint용 [시나몬 애드온(`cinammon-addon`)](https://github.com/yundo-m
 
 ```bash
 ./scripts/build-deb.sh
-sudo apt install -y ./dist/gnome-addon_0.1.0_all.deb
+sudo apt install -y ./dist/gnome-addon_0.1.1_all.deb
 ```
 
 ### 2) 스크립트로 직접 설치

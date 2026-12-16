@@ -76,8 +76,12 @@ class TestRemoteDesktopBackend(unittest.TestCase):
         gdm_off = "[daemon]\n#AutomaticLoginEnable = true\nAutomaticLogin = alice\n"
         self.assertFalse(remote_desktop.parse_gdm_autologin(gdm_off, "alice"))
 
+        self.assertTrue(remote_desktop.parse_gdm_wayland_disabled("[daemon]\nWaylandEnable=false\n"))
+        self.assertFalse(remote_desktop.parse_gdm_wayland_disabled("[daemon]\n#WaylandEnable=false\n"))
+
         with tempfile.TemporaryDirectory() as tmp:
-            home = Path(tmp)
+            root = Path(tmp)
+            home = root / "home"
             self.assertFalse(remote_desktop.is_lock_on_login_enabled(home))
             ok_on, _ = remote_desktop.set_lock_on_login(True, home_dir=home)
             self.assertTrue(ok_on)
@@ -85,6 +89,21 @@ class TestRemoteDesktopBackend(unittest.TestCase):
             ok_off, _ = remote_desktop.set_lock_on_login(False, home_dir=home)
             self.assertTrue(ok_off)
             self.assertFalse(remote_desktop.is_lock_on_login_enabled(home))
+
+            sess_file = root / ".chrome-remote-desktop-session"
+            ok_s, _ = remote_desktop.ensure_crd_session_script(sess_file)
+            self.assertTrue(ok_s)
+            self.assertIn("gnome-session", sess_file.read_text(encoding="utf-8"))
+
+            fake_lib = root / "shared_lib.py"
+            fake_lib.write_text("# orig\n", encoding="utf-8")
+            self.assertFalse(remote_desktop.is_crd_display0_patched(fake_lib))
+            fake_lib.write_text(f"# {remote_desktop.DISPLAY0_PATCH_MARKER}\n", encoding="utf-8")
+            self.assertTrue(remote_desktop.is_crd_display0_patched(fake_lib))
+
+        with self.assertRaises(ValueError):
+            remote_desktop.build_crd_service_cmd("bad-action")
+        self.assertIn("set-gdm-wayland", remote_desktop.build_gdm_wayland_cmd(False))
 
 
 class TestBrowsersAndAntigravity(unittest.TestCase):
